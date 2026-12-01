@@ -630,6 +630,118 @@ body:not(.locked) #bvFab{display:inline-flex}
 .pl-go{border:0;cursor:pointer;font:inherit;font-weight:900;font-size:18px;padding:17px 28px;border-radius:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:#1a1405;background:linear-gradient(90deg,#fff3c4,#fcd34d,#f59e0b);box-shadow:0 14px 40px rgba(252,211,77,.45);animation:bvpulse 2s infinite}
 @media (max-width:860px){.pl-in{padding:20px 16px}.pl-hero,.pl-mid{grid-template-columns:1fr}.pl-steps{grid-template-columns:1fr}.pl h2{font-size:38px}.pl-go{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.pl,.pl h2 em,.pl-go{animation:none}}
+/* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
+   Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
+   kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
+#s-copy{--cb:#2bb3d6;--cb2:#8fe3f5;--cg:#f5c451;--cg2:#fde68a;--cn:#34d399;--cr:#f87171;--cs:#94a3b8}
+.cpx-hero{border-radius:24px;padding:34px 34px 28px;margin-bottom:18px;background:radial-gradient(800px 300px at 0% 0%,rgba(43,179,214,.20),transparent 70%),linear-gradient(165deg,#0c1729,#060c17);border:1px solid rgba(143,227,245,.22)}
+.cpx-kick{font-size:11.5px;font-weight:800;letter-spacing:3px;color:var(--cb2)}
+.cpx-hero h2{font:800 44px/1.05 Inter,sans-serif;letter-spacing:-1px;color:#fff;margin:12px 0 12px;max-width:760px}
+.cpx-hero h2 em{font-style:normal;color:var(--cg)}
+.cpx-hero p{color:#b9c6d6;font-size:16px;max-width:640px;margin:0}
+.cpx-trust{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 22px}
+.cpx-trust span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#e2e8f0;padding:8px 14px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.cpx-trust b{color:var(--cn)}
+.cpx-cta{display:flex;gap:10px;flex-wrap:wrap}
+.cpx-go{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15.5px;padding:14px 24px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#1b1404;background:linear-gradient(180deg,#fcd877,#f2b632);box-shadow:0 8px 24px rgba(245,196,81,.25)}
+.cpx-go:hover{filter:brightness(1.06)}
+.cpx-go2{border:1px solid rgba(143,227,245,.35);cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;color:var(--cb2);background:transparent}
+.cpx-why{font-size:13.5px;color:#9fb0c4;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+.cpx-why b{color:#e2e8f0}
+.cpx-h{margin:34px 0 14px}
+.cpx-h h3{font:800 22px/1.2 Inter,sans-serif;color:#fff;margin:0}
+.cpx-h p{color:#8a9bb0;font-size:14px;margin:6px 0 0}
+/* hesaplayıcı */
+.cpx-calc{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;border-radius:20px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.cpx-calc label{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#8a9bb0}
+.cpx-calc input[type=number]{width:100%;margin-top:8px;font:800 30px Inter,sans-serif;color:#fff;background:#08101d;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.cpx-calc input[type=number]:focus{outline:none;border-color:var(--cb)}
+.cpx-calc input[type=range]{width:100%;margin-top:16px;accent-color:var(--cg)}
+.cpx-qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.cpx-qk button{border:1px solid var(--line);background:#08101d;color:#cbd5e1;font:inherit;font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer}
+.cpx-qk button:hover{border-color:var(--cb);color:#fff}
+.cpx-res{border-radius:16px;padding:20px;background:#08101d;border:1px solid var(--line);border-top:3px solid var(--lc,var(--cb))}
+.cpx-res small{font-size:11px;letter-spacing:2px;color:#8a9bb0;font-weight:700}
+.cpx-res .cpx-big{font:800 28px/1.1 Inter,sans-serif;color:var(--lc,#fff);margin:4px 0 12px}
+.cpx-res ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:7px}.cpx-res li{font-size:14px;color:#e2e8f0;padding-left:22px;position:relative}
+.cpx-res li:before{content:"✓";position:absolute;left:0;color:var(--cn);font-weight:800}
+.cpx-up{font-size:13.5px;color:#cbd5e1;padding:10px 12px;border-radius:10px;background:rgba(245,196,81,.07);border:1px solid rgba(245,196,81,.25);margin-bottom:14px}
+.cpx-up b{color:var(--cg2)}
+.cpx-no{font-size:14px;color:#cbd5e1;margin-bottom:14px}.cpx-no b{color:#fff}
+/* seviyeler */
+.cpx-lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cpx-lv{position:relative;border-radius:16px;padding:20px 16px 16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.cpx-lv .nm{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--lc)}
+.cpx-lv .min{font:800 25px/1.15 Inter,sans-serif;color:#fff}
+.cpx-lv .sr{font-size:12px;color:#8a9bb0;margin-bottom:6px}
+.cpx-lv ul{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.06);display:grid;gap:7px}
+.cpx-lv li{font-size:13px;color:#cbd5e1;line-height:1.4;padding-left:18px;position:relative}
+.cpx-lv li:before{content:"•";position:absolute;left:4px;color:var(--lc);font-weight:900}
+.cpx-lv.rec{border:1.5px solid var(--cg);box-shadow:0 10px 30px rgba(245,196,81,.10)}
+.cpx-lv .tag{position:absolute;top:-11px;left:16px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#1b1404;background:var(--cg);padding:3px 9px;border-radius:20px}
+/* robotlar */
+.cpx-bots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cpx-bot{border-radius:16px;padding:20px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.cpx-bot h4{font:800 18px/1.2 Inter,sans-serif;color:#fff;margin:0}
+.cpx-bot .sub{font-size:12.5px;color:var(--cb2);font-weight:600}
+.cpx-bot p{font-size:13.5px;color:#a9b6c6;line-height:1.5;margin:4px 0}
+.cpx-bot .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12.5px;color:#8a9bb0}
+.cpx-bot .rk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#e2e8f0}
+.cpx-bot .rk i{width:8px;height:8px;border-radius:50%;background:var(--rc)}
+/* detaylar (katlanır) */
+.cpx-more{margin-top:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.cpx-more>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:#e2e8f0;font-size:15px;display:flex;justify-content:space-between}
+.cpx-more>summary:after{content:"Göster ▾";color:var(--cb2);font-size:13px}
+.cpx-more[open]>summary:after{content:"Gizle ▴"}
+.cpx-more .in{padding:0 20px 20px}
+.cpx-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+.cpx-tbl th,.cpx-tbl td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:center}
+.cpx-tbl th{font-size:11px;letter-spacing:1.5px;color:#8a9bb0;font-weight:800}
+.cpx-tbl td:first-child,.cpx-tbl th:first-child{text-align:left;color:#cbd5e1}
+.cpx-tbl td{color:#e2e8f0}.cpx-tbl .y{color:var(--cn);font-weight:800}.cpx-tbl .n{color:#3b4a5e}
+.cpx-sub{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#8a9bb0;margin:22px 0 4px}
+.cpx-prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.cpx-pf{border-radius:12px;padding:12px 14px;background:#08101d;border:1px solid var(--line);font-size:13px;color:#a9b6c6}
+.cpx-pf b{display:block;color:#fff;font-size:14px;margin-bottom:2px}.cpx-pf b span{color:var(--pc)}
+/* robot filosu — sosyal profil kartları */
+.cpx-seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.cpx-seg button{border:0;background:transparent;color:#8a9bb0;font:inherit;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:9px;cursor:pointer}
+.cpx-seg button.on{background:#13233a;color:#fff}
+.cpx-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.cpx-rc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s;text-align:left;font:inherit;color:inherit;width:100%}
+.cpx-rc:hover{border-color:rgba(143,227,245,.4);background:#0f1b2e}
+.cpx-av{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 15px Inter,sans-serif;color:#fff;background:var(--av);box-shadow:0 0 0 2px #060c17,0 0 0 3px var(--avr)}
+.cpx-rc .tx{flex:1;min-width:0}.cpx-rc b{display:block;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpx-rc .tx>span{font-size:12.5px;color:#8a9bb0}
+.cpx-chip{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:4px 9px;border-radius:20px;border:1px solid var(--chb);color:var(--chc);background:var(--chg)}
+.cpx-bot{cursor:pointer;transition:border-color .15s}.cpx-bot:hover{border-color:rgba(143,227,245,.4)}
+.cpx-pm{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,7,14,.75);backdrop-filter:blur(4px)}
+.cpx-pm.on{display:flex}
+.cpx-pbox{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:20px;background:#0b1424;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cpx-cover{height:120px;background:var(--cov)}
+.cpx-px{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer}
+.cpx-pb{padding:0 22px 22px}
+.cpx-pav{width:92px;height:92px;margin-top:-46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 28px Inter,sans-serif;color:#fff;background:var(--av);border:4px solid #0b1424}
+.cpx-pb h4{font:800 22px/1.2 Inter,sans-serif;color:#fff;margin:10px 0 2px}
+.cpx-pb .ty{font-size:13.5px;color:#8a9bb0}
+.cpx-facts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.cpx-facts span{font-size:12.5px;color:#e2e8f0;padding:6px 11px;border-radius:20px;background:#13233a}
+.cpx-pb h5{font-size:12px;letter-spacing:1.5px;color:#8a9bb0;margin:16px 0 6px;font-weight:800}
+.cpx-pb p{font-size:14px;color:#cbd5e1;line-height:1.55;margin:0}
+.cpx-open{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--ob);border:1px solid var(--obb)}
+.cpx-open small{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--obc)}
+.cpx-open b{display:block;font:800 20px/1.25 Inter,sans-serif;color:#fff;margin:4px 0}
+.cpx-open span{font-size:13px;color:#a9b6c6}
+.cpx-pb .cpx-go{width:100%;margin-top:16px}
+/* SSS + kapanış */
+.cpx-faq details{border-bottom:1px solid var(--line)}
+.cpx-faq summary{cursor:pointer;padding:15px 2px;font-weight:600;color:#e2e8f0;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.cpx-faq summary:after{content:"+";color:var(--cb2);font-size:18px}
+.cpx-faq details[open] summary:after{content:"−"}.cpx-faq p{padding:0 2px 16px;color:#a9b6c6;font-size:14px;margin:0;line-height:1.6}
+.cpx-end{margin-top:30px;border-radius:20px;padding:28px;text-align:center;background:linear-gradient(165deg,#0c1729,#060c17);border:1px solid rgba(143,227,245,.22)}
+.cpx-end h3{font:800 24px/1.2 Inter,sans-serif;color:#fff;margin:0 0 6px}.cpx-end p{color:#a9b6c6;margin:0 0 18px}
+.cpx-note{font-size:11.5px;color:#6b7c92;margin-top:18px;line-height:1.5}
+@media (max-width:1100px){.cpx-lad{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.cpx-feed{grid-template-columns:1fr}.cpx-hero{padding:24px 18px}.cpx-hero h2{font-size:30px}.cpx-calc,.cpx-lad,.cpx-bots,.cpx-prof{grid-template-columns:1fr}.cpx-go,.cpx-go2{width:100%;justify-content:center}}
 </style>
 </head>
 <body class="locked">
@@ -928,6 +1040,46 @@ body:not(.locked) #bvFab{display:inline-flex}
     </section>
 
     <!-- ============ ROBOT ============ -->
+    <!-- ============ COPY TRADE (satış bölümü — CONFIG.copySatis) ============ -->
+    <section id="s-copy">
+      <div class="cpx-hero">
+        <div class="cpx-kick">JOY FX VIP · COPY TRADE</div>
+        <h2>Kuruma yatırın, <em>robotlar sizin için çalışsın.</em></h2>
+        <p>Robotlarımızın işlemleri MT5 hesabınızda otomatik açılır ve kapanır. Yatırımınız büyüdükçe hesabınızda çalışan robot sayısı ve ayrıcalıklarınız artar.</p>
+        <div class="cpx-trust"><span><b>✓</b> Copy trade ücreti yok</span><span>🔒 Paranız kendi hesabınızda</span><span>👁 Ana hesap canlı izlenebilir</span><span>⏱ 7/24 aktif</span></div>
+        <div class="cpx-cta"><button class="cpx-go" onclick="document.getElementById('cpxCalc').scrollIntoView({behavior:'smooth',block:'center'})">Seviyemi hesapla →</button><span id="cpxWatch"></span></div>
+        <div class="cpx-why"><b>Neden ücretsiz?</b> Kurumumuz copy trade için ücret almaz; geliri, işlemlerin standart maliyetinden (spread / komisyon) gelir ve her işlemde MT5 geçmişinizde görünür. <b>Hesabınızın uzun süre sağlıklı kalması bizim de çıkarımızdır.</b></div>
+      </div>
+
+      <div class="cpx-h"><h3>Hangi seviyedesiniz?</h3><p>Yatırım tutarınızı yazın; açılan robotları ve bir üst seviyeye ne kaldığını görün.</p></div>
+      <div class="cpx-calc" id="cpxCalc">
+        <div><label>YATIRIM TUTARI (USD)</label><input type="number" id="cpxAmt" value="25000" min="0" step="500"><input type="range" id="cpxRng" min="0" max="150000" step="500" value="25000">
+          <div class="cpx-qk"><button data-v="5000">5.000</button><button data-v="12500">12.500</button><button data-v="25000">25.000</button><button data-v="50000">50.000</button><button data-v="100000">100.000</button></div></div>
+        <div class="cpx-res" id="cpxRes"></div>
+      </div>
+
+      <div class="cpx-h"><h3>Seviyeler</h3><p>Her seviye bir öncekindeki her şeyi içerir. Deneme dışındaki seviyeler süresizdir.</p></div>
+      <div class="cpx-lad" id="cpxLad"></div>
+
+      <div class="cpx-h"><h3>Ana hesapta çalışan 3 robot</h3><p>Bağlandığınızda bu robotların işlemleri hesabınıza, hesap büyüklüğünüze göre oranlanmış lotla kopyalanır.</p></div>
+      <div class="cpx-bots" id="cpxBots"></div>
+
+      <div class="cpx-h"><h3>Robot filosu</h3><p>Bir robota dokunun, profili açılsın. Özel robotlar paketlerin dışındadır ve özel yatırımla tek başına açılır.</p></div>
+      <div class="cpx-seg"><button class="on" data-cpxt="ea">Tam otomatik · 11</button><button data-cpxt="yari">Yarı manuel · 11</button></div>
+      <div class="cpx-feed" id="cpxFeed"></div>
+
+      <details class="cpx-more"><summary>Detaylı karşılaştırma ve risk profilleri</summary><div class="in">
+        <div style="overflow-x:auto"><table class="cpx-tbl" id="cpxTbl"></table></div>
+        <div class="cpx-sub">RİSK PROFİLLERİ</div><div class="cpx-prof" id="cpxProf"></div>
+      </div></details>
+
+      <div class="cpx-h"><h3>Sık sorulanlar</h3></div>
+      <div class="cpx-faq" id="cpxFaq"></div>
+
+      <div class="cpx-end"><h3>Robotları hesabınıza bağlamaya hazır mısınız?</h3><p>Kişisel uzmanınız seviyenizi, robotlarınızı ve risk profilinizi sizinle birlikte belirler.</p><span id="cpxEnd"></span>
+        <div class="cpx-note" id="cpxNote"></div></div>
+    </section>
+
     <section id="s-robot">
       <div class="card glow rb-hero">
         <div>
@@ -1183,6 +1335,94 @@ const CONFIG = {
     adayGun: 5,                 // satışçının ürettiği aday kodlarının geçerlilik süresi (gün)
     anahtar: "39614a7d3380818a1b457785"
   },
+  // COPY TRADE SATIŞ BÖLÜMÜ — seviyeler, robotlar, SSS (menüde "🚀 Copy Trade"; aday kodları da görür)
+  copySatis: {
+    seviyeler: [
+      // renk dili: gümüş → mavi → mavi (önerilen, altın çerçeve) → altın → platin
+      { id:"deneme",  ad:"DENEME",   min:5000,   sure:"1 ay ücretsiz deneme", renk:"#94a3b8", robot:"1 ana robot",
+        madde:["DESTROYER H4 robotu","Standart risk profili","Uzman eşliğinde kurulum"] },
+      { id:"s1",      ad:"SEVİYE 1", min:12500,  sure:"Süresiz", renk:"#60a5fa", robot:"2 ana robot",
+        madde:["DESTROYER H4 + DESTROYER 1M","Temkinli veya Dengeli profil","Kişisel uzman desteği"] },
+      { id:"s2",      ad:"SEVİYE 2", min:25000,  sure:"Süresiz", renk:"#2bb3d6", robot:"3 ana robot", pop:true,
+        madde:["3 ana robot (Turbo Scalper dahil)","3 risk profili (Agresif dahil)","Ana hesabı canlı izleme"] },
+      { id:"premium", ad:"PREMIUM",  min:50000,  sure:"Süresiz", renk:"#f5c451", robot:"3 ana + 2 filo robotu",
+        madde:["Filodan seçili 2 EA robotu","Kişiye özel lot çarpanı","Haftalık robot raporu"] },
+      { id:"diamond", ad:"DIAMOND",  min:100000, sure:"Süresiz", renk:"#e2e8f0", robot:"10 robot + özel robot önceliği",
+        madde:["3 ana + 7 standart filo robotu","VIP projelere öncelikli katılım","7/24 birebir uzman hattı"] }
+    ],
+    // Karşılaştırma: [satır, deneme, s1, s2, premium, diamond] — true ✓ / false ✗ / yazı
+    tablo: [
+      ["Minimum yatırım","5.000 $","12.500 $","25.000 $","50.000 $","100.000 $+"],
+      ["Süre","1 ay","Süresiz","Süresiz","Süresiz","Süresiz"],
+      ["Copy trade ücreti","Yok","Yok","Yok","Yok","Yok"],
+      ["DESTROYER H4",true,true,true,true,true],
+      ["DESTROYER 1M",false,true,true,true,true],
+      ["Turbo Scalper 15M+4H",false,false,true,true,true],
+      ["Standart filo robotları",false,false,false,"2 robot","7 robot (tümü)"],
+      ["Özel robotlar (15)","Ayrı yatırımla","Ayrı yatırımla","Ayrı yatırımla","Ayrı yatırımla","Ayrı yatırımla + öncelik"],
+      ["Risk profili seçimi","Standart","2 profil","3 profil","3 profil + lot çarpanı","Tamamen kişiye özel"],
+      ["Ana hesabı izleyici şifresiyle takip",false,false,true,true,true],
+      ["Haftalık robot raporu",false,false,false,true,true],
+      ["VIP proje önceliği",false,false,false,false,true],
+      ["Uzman desteği","Kurulum","Kişisel","Öncelikli","Öncelikli","7/24 birebir"]
+    ],
+    anaRobotlar: [
+      { ad:"DESTROYER H4", ic:"🛡️", alt:"Swing · 4 saatlik grafik", seviye:"Deneme seviyesinden itibaren", risk:"Orta", rc:"#f5c451",
+        metin:"Büyük hareketleri hedefleyen seçici swing robotu. Her işlem broker tarafında stop ve hedefle açılır.", },
+      { ad:"DESTROYER 1M", ic:"⚡", alt:"Hassas · 1 dakikalık grafik", seviye:"Seviye 1'den itibaren", risk:"Düşük-orta", rc:"#34d399",
+        metin:"Hızlı ama disiplinli: işlem başına %0,5 risk, hedef stopun 2,25 katı, marjin kullanımı en fazla %20.", },
+      { ad:"TURBO SCALPER 15M+4H", ic:"🚀", alt:"Çift motor · 15 dk + 4 saat", seviye:"Seviye 2'den itibaren", risk:"Yüksek", rc:"#f87171",
+        metin:"15 dakika ve 4 saatte aynı anda çalışan çift motorlu robot. Kârı kademeli alır. Yüksek potansiyel, yüksek risk.", }
+    ],
+    // Robot filosu: [ad, zaman dilimi, piyasa, tarz, sınıf, açıklama, kimler için]
+    // sınıf "std" = seviyelerle açılır (Premium: premiumFilo, Diamond: hepsi) · "ozel" = paketlerin dışında, özel yatırımla açılır
+    premiumFilo: ["Keep Calm and Trend","Swing Sniper Pro"],
+    ozelMin: { ea:"250.000 $", yari:"400.000 $" },     // özel robotların tek başına açılış yatırımı
+    filo: {
+      ea: [
+        ["Keep Calm and Trend","1H","Majör pariteler","Trend takip","std","Yalnızca ana trend yönünde ve az sayıda işlem açar; trend bozulunca kendini beklemeye alır.","Sakin, düzenli ve uzun soluklu bir yaklaşım isteyen, ekran başında olamayan yatırımcılara."],
+        ["Swing Sniper Pro","4H","XAUUSD · XAGUSD","Swing","std","Altın ve gümüşte günler süren büyük dalgaları hedefler; seçici davranır, işlem sayısı azdır.","Uzun vadeli düşünen, işlemlerin birkaç gün açık kalmasından rahatsız olmayan yatırımcılara."],
+        ["Dow Rider v4.06","1H","US30","Trend takip","std","Dow Jones endeksinde trend yönlü dalgaları takip eder; ters harekette işlemi korur.","Endeks yatırımı yapan, trend takibini otomatiğe bağlamak isteyen yatırımcılara."],
+        ["Resistance Destroyer","15M","XAUUSD","Kırılım","ozel","Altındaki güçlü direnç bölgelerinin hacimli kırılımlarını yakalar; hacimsiz sahte kırılımlarda işlem açmaz.","Altında kırılım hareketlerinden yararlanmak isteyen, orta-yüksek risk taşıyabilen yatırımcılara."],
+        ["AE v2.333 IIIO.pro","5M","XAUUSD","Scalping","ozel","Altında kısa süreli momentum patlamalarında hızlı giriş-çıkış yapan yüksek frekanslı scalping robotu.","Düşük spreadli hesaba sahip, sık işlem ve kısa süreli dalgalanmaya alışkın yatırımcılara."],
+        ["Golden Night Owl v1.8","15M","XAUUSD","Asya seansı","ozel","Gece saatlerinde, oynaklığın düşük olduğu Asya seansında dar aralıkta işlem yapar.","Gündüz ekran başında olmayan, sakin saatlerde çalışan bir robot isteyen yatırımcılara."],
+        ["London Breaker X","30M","GBPUSD · EURUSD","Seans kırılımı","ozel","Asya seansında oluşan aralığın Londra açılışındaki kırılımını işler; gün içinde işlemi kapatır.","Sterlin ve euroda, sabah saatlerindeki güçlü hareketlerden yararlanmak isteyenlere."],
+        ["Mean Reversion Monk","4H","Majör pariteler","Ortalamaya dönüş","ozel","Ortalamadan aşırı uzaklaşan fiyatın geri dönüşünü hedefler; sabırla az sayıda işlem açar.","Trendin tersine, mantıklı geri dönüş fırsatlarını tercih eden ve sabırlı yatırımcılara."],
+        ["NasDaq Nitro 2.0","5M","NAS100","Momentum","ozel","ABD borsasının açılış saatlerindeki güçlü momentum hareketlerini takip eder.","Endekslerde, özellikle Nasdaq'ta hızlı hareketlerden yararlanmak isteyenlere."],
+        ["1M Volatility Hunter","15M","Çoklu piyasa","Volatilite","ozel","Sakin sıkışma dönemlerinden sonra başlayan sert hareketlerde pozisyon alır.","Piyasanın sessiz dönemlerinden sonra gelen büyük hareketleri yakalamak isteyenlere."],
+        ["Silent Range Master v3.1","1H","EURUSD","Yatay piyasa","ozel","Yatay seyreden piyasada bandın alt ve üst sınırlarından işlem yapar; trend başladığında durur.","EURUSD'nin yatay dönemlerinden düzenli fırsat almak isteyen yatırımcılara."]
+      ],
+      yari: [
+        ["Trade Copilot 1M v2.1","Tümü","Tüm piyasalar","İşlem yönetimi","std","Sizin açtığınız işleme otomatik stop, hedef ve iz süren stop ekler; işlemi sizin kurallarınıza göre yönetir.","Kendi kararıyla işlem açan ama yönetimde disiplin isteyen yatırımcılara."],
+        ["Breakeven Guardian","Tümü","Tüm piyasalar","Koruma","std","İşlem belirlediğiniz kâra ulaşınca stopu giriş seviyesine taşır; kârdaki işlem zarara dönmez.","Kâra geçen işlemleri geri verip üzülen yatırımcılara."],
+        ["Partial Close Pro 3TP","Tümü","Tüm piyasalar","Kâr alma","std","Pozisyonu üç hedefte parça parça kapatır, kalan kısmı iz süren stopla taşır.","Hem kâr cebe koymak hem de büyük hareketten pay almak isteyenlere."],
+        ["Risk Calculator Live v5","Tümü","Tüm piyasalar","Risk yönetimi","std","Bakiye, stop mesafesi ve risk yüzdesine göre doğru lotu anlık olarak gösterir.","Lot hesabını her işlemde doğru yapmak isteyen herkese."],
+        ["One-Click Sniper Panel","Tümü","Tüm piyasalar","Emir paneli","ozel","Risk yüzdenizi girersiniz; panel lotu hesaplar ve stop-hedefle birlikte tek tıkla emri gönderir.","Hızlı işlem açan ve her işlemde aynı riski almak isteyenlere."],
+        ["Zone Trader Assist","1H","XAUUSD · Majörler","Bölge işlemi","ozel","Arz-talep bölgelerine bekleyen emir önerir; siz onaylarsanız emri yerleştirir.","Seviyeden işlem yapan ama ekranı sürekli izleyemeyen yatırımcılara."],
+        ["Fibo Entry Helper","4H","Tüm piyasalar","Geri çekilme","ozel","Trend içindeki Fibonacci geri çekilme seviyelerinde giriş fırsatlarını işaretler, onayınızı bekler.","Trende geri çekilmeden binmek isteyen yatırımcılara."],
+        ["News Shield Manual","Tümü","Tüm piyasalar","Haber koruması","ozel","Önemli veri saatinden önce uyarır; açık işlemleri tek tıkla korumaya alır veya kapatır.","Haber anındaki sert hareketlerden hesabını korumak isteyenlere."],
+        ["Grid Pilot Semi v2.0","1H","EURUSD · GBPUSD","Kademeli emir","ozel","Sınırlı sayıda kademeli emri yalnızca sizin onayınızla ve belirlediğiniz risk sınırı içinde açar.","Kademeli giriş yapan, deneyimli ve büyük sermayeli yatırımcılara."],
+        ["Smart Hedge Assistant v1.4","Tümü","Tüm piyasalar","Riskten korunma","ozel","Fiyat aleyhinize giderken korunma pozisyonu önerir; açıp açmama kararı sizde kalır.","Büyük pozisyon taşıyan ve ani ters hareketlere karşı plan isteyenlere."],
+        ["Basket Closer X","Tümü","Tüm piyasalar","Sepet yönetimi","ozel","Açık işlemlerin toplam kârı veya zararı belirlediğiniz seviyeye gelince hepsini birlikte kapatır.","Aynı anda çok sayıda işlem taşıyan yatırımcılara."]
+      ]
+    },
+    profiller: [
+      ["Temkinli","%0,5","#34d399","İşlem başına bakiyenin binde beşi riske edilir. Sakin, uzun soluklu büyüme isteyenlere."],
+      ["Dengeli","%1,5","#f5c451","Risk ve getiri arasında denge. Çoğu yatırımcının tercih ettiği profil."],
+      ["Agresif","%3","#f87171","Yüksek kazanç potansiyeli, daha büyük ve hızlı dalgalanma. Risk sevenlere."]
+    ],
+    sss: [
+      ["Copy trade için ücret ödüyor muyum?","Hayır. Kurumumuza yatırım yaptığınızda copy trade ayrıca ücretlendirilmez. Kurumun geliri, robotların hesabınızda açtığı işlemlerin standart işlem maliyetlerinden (spread / komisyon) oluşur; bu maliyetler her işlemde MT5 geçmişinizde açıkça görünür."],
+      ["Param nerede duruyor?","Paranız kendi adınıza açılmış MT5 hesabınızda durur. Robot yalnızca işlem açar ve kapatır; para çekme ya da transfer yetkisi yoktur."],
+      ["Ana işlem şifremi vermem gerekiyor mu?","Hayır. Bağlantı, kurumun copy trade sistemi üzerinden yapılır; ana işlem şifrenizi kimseyle paylaşmayın."],
+      ["Zarar edebilir miyim?","Evet. Robotlar kazanç garantisi vermez; her işlemde risk vardır. Bu yüzden risk profilinizi uzmanınızla birlikte seçer, stop ve marjin sınırlarıyla çalışırız."],
+      ["Robotun işlemlerini görebilir miyim?","Evet. Tüm işlemler MT5 masaüstü, web ve mobil uygulamanızda anlık görünür. Seviye 2 ve üzerinde ana hesabı izleyici şifresiyle de canlı takip edebilirsiniz."],
+      ["Copy trade açıkken kendim işlem açabilir miyim?","Evet. Kendi açtığınız işlemlere robot dokunmaz; ikisi birbirinden bağımsız çalışır."],
+      ["İstediğim zaman durdurabilir miyim?","Evet. Kişisel uzmanınıza yazmanız yeterli; bağlantı durdurulur, açık işlemler sizin kararınıza göre yönetilir."],
+      ["Deneme bitince ne olur?","1 aylık deneme sonunda hesabınız 12.500 $ ve üzerine çıkarsa copy trade Seviye 1 olarak süresiz devam eder; aksi halde bağlantı durdurulur."]
+    ],
+    alt: "Robotlar ve copy trade kazanç garantisi vermez; sonuçlar piyasa koşullarına, risk profiline ve lot ayarına göre değişir, zarar da edilebilir. Kaldıraçlı işlemler yüksek risk içerir; yatırılan sermayenin tamamı kaybedilebilir. Geçmiş sonuçlar gelecekteki performansın garantisi değildir."
+  },
   // VIP PROJE LANSMANI — ana sayfa bandı + üst şerit + açılış ekranı (kapatmak için aktif: false)
   lansman: {
     aktif: true,
@@ -1356,7 +1596,7 @@ const CONFIG = {
 /* ===================== Bundan sonrası kod — dokunmayın ===================== */
 const SECTIONS = [
   ["home","🏛","Ana Sayfa"],["islem","🎯","VIP İşlemler"],["analiz","🧠","Uzman Analizleri"],["chart","📈","Grafik Modları"],["news","🌍","Haber & Takvim"],
-  ["algo","⚙️","Algoritmalarımız"],["prod","💎","Ürünler & Stratejiler"],["robot","🤖","VIP Robot"],
+  ["algo","⚙️","Algoritmalarımız"],["prod","💎","Ürünler & Stratejiler"],["copy","🚀","Copy Trade"],["robot","🤖","VIP Robot"],
   ["pkg","👑","VIP Paketler"],["tools","🧮","Araçlar"],["cekim","💸","Çekim Talebi"]
 ];
 const $ = s => document.querySelector(s);
@@ -1569,6 +1809,92 @@ function initCalcs(){
   pv(); fb(); at();
 }
 
+/* ===== COPY TRADE SATIŞ BÖLÜMÜ (CONFIG.copySatis) ===== */
+const cpxUsd = n => Math.round(n).toLocaleString("tr-TR") + " $";
+function cpxBtn(cls, txt, msg){ return adayView() ? `<button class="${cls}" onclick="openHesap('VIP hesap')">${txt}</button>`
+  : `<a class="${cls}" target="_blank" rel="noopener" href="${waLink(msg)}">${txt}</a>`; }
+function cpxSeviye(t){ const L = CONFIG.copySatis.seviyeler; let s = null; L.forEach(x => { if (t >= x.min) s = x; }); return s; }
+function cpxCalc(){
+  const C = CONFIG.copySatis, L = C.seviyeler, v = Math.max(0, +($("#cpxAmt").value||0));
+  const s = cpxSeviye(v), nx = L.find(x => x.min > v), box = $("#cpxRes");
+  let h = "";
+  if (!s){ box.style.setProperty("--lc","#94a3b8");
+    h = `<small>SEVİYENİZ</small><div class="cpx-big">Henüz yok</div><div class="cpx-no">Copy trade <b>5.000 $</b> ve üzeri hesaplarda açılır. <b>${cpxUsd(5000 - v)}</b> daha yatırımla 1 aylık ücretsiz denemeye başlayabilirsiniz.</div>`; }
+  else { box.style.setProperty("--lc", s.renk);
+    h = `<small>SEVİYENİZ</small><div class="cpx-big">${esc(s.ad)}</div><ul>${s.madde.map(m=>`<li>${esc(m)}</li>`).join("")}<li>${esc(s.sure)}</li></ul>`;
+    if (nx) h += `<div class="cpx-up"><b>${cpxUsd(nx.min - v)}</b> daha yatırımla <b>${esc(nx.ad)}</b>: ${esc(nx.madde[0])}</div>`; }
+  const msg = `Merhaba, ${CONFIG.marka} Copy Trade hakkında bilgi almak istiyorum.\n• Planladığım yatırım: ${cpxUsd(v)}${s?`\n• Seviye: ${s.ad} (${s.robot})`:""}\nSeviye, robot ve risk profilimi birlikte belirleyebilir miyiz?`;
+  h += cpxBtn("cpx-go", s ? `${esc(s.ad)} ile başla →` : "Uzmanımla görüş →", msg);
+  box.innerHTML = h;
+}
+/* robot profili (sosyal profil kartı) */
+const CPX_INIT = ad => ad.replace(/v?[\d.]+|\(.*?\)|[^A-Za-zÇĞİÖŞÜçğıöşü\s]/g," ").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toLocaleUpperCase("tr-TR");
+function cpxSinif(r, tur){ const C = CONFIG.copySatis;
+  if (r[4]==="ozel") return {k:"ozel", chip:"Özel", av:"linear-gradient(135deg,#7c5cff,#2a1b6b)", avr:"#a78bfa", chc:"#ddd6fe", chb:"rgba(167,139,250,.5)", chg:"rgba(167,139,250,.12)", cov:"linear-gradient(120deg,#2a1b6b,#0b1424 70%)",
+    open:{small:"ÖZEL ROBOT · PAKETLERİN DIŞINDA", big:`${C.ozelMin[tur]} yatırımla açılır`, txt:"Bu robotu herhangi bir seviyeden bağımsız olarak, tek başına hesabınızda açabilirsiniz. Diamond yatırımcılara öncelik verilir."}};
+  const pre = C.premiumFilo.includes(r[0]);
+  return pre ? {k:"pre", chip:"Premium+", av:"linear-gradient(135deg,#f5c451,#8a5a06)", avr:"#f5c451", chc:"#fde68a", chb:"rgba(245,196,81,.45)", chg:"rgba(245,196,81,.10)", cov:"linear-gradient(120deg,#5a3d06,#0b1424 70%)",
+      open:{small:"SEVİYEYLE AÇILIR", big:"PREMIUM · 50.000 $ ve üzeri", txt:"Premium ve Diamond seviyelerinde copy trade'e dahildir; ayrıca ücret yoktur."}}
+    : {k:"dia", chip:"Diamond", av:"linear-gradient(135deg,#cbd5e1,#475569)", avr:"#e2e8f0", chc:"#e2e8f0", chb:"rgba(226,232,240,.35)", chg:"rgba(226,232,240,.08)", cov:"linear-gradient(120deg,#334155,#0b1424 70%)",
+      open:{small:"SEVİYEYLE AÇILIR", big:"DIAMOND · 100.000 $ ve üzeri", txt:"Diamond seviyesinde copy trade'e dahildir; ayrıca ücret yoktur."}};
+}
+function cpxFeed(t){ const C = CONFIG.copySatis;
+  $("#cpxFeed").innerHTML = C.filo[t].map((r,i) => { const k = cpxSinif(r,t);
+    return `<button class="cpx-rc" data-rb="${t}:${i}" style="--av:${k.av};--avr:${k.avr}"><span class="cpx-av">${esc(CPX_INIT(r[0]))}</span>
+      <span class="tx"><b>${esc(r[0])}</b><span>${esc(r[3])} · ${esc(r[1]==="Tümü"?r[2]:r[1]+" · "+r[2])}</span></span>
+      <span class="cpx-chip" style="--chc:${k.chc};--chb:${k.chb};--chg:${k.chg}">${k.chip}</span></button>`; }).join("");
+  document.querySelectorAll("#cpxFeed [data-rb]").forEach(b => b.onclick = () => { const [tt,ii] = b.dataset.rb.split(":"); cpxProfil(tt, +ii); });
+}
+function cpxProfil(tur, i){
+  const C = CONFIG.copySatis; let d;
+  if (tur === "ana"){ const b = C.anaRobotlar[i];
+    d = {ad:b.ad, ty:"Ana robot · ana hesapta canlı", facts:[b.alt, "Risk: "+b.risk], hak:b.metin, kim:null,
+      k:{av:"linear-gradient(135deg,#2bb3d6,#0b4a5e)", cov:"linear-gradient(120deg,#0b4a5e,#0b1424 70%)",
+         open:{small:"SEVİYEYLE AÇILIR", big:b.seviye, txt:"Copy trade'e dahildir; ayrıca ücret yoktur."}}, ob:"rgba(43,179,214,.08)", obb:"rgba(43,179,214,.35)", obc:"#8fe3f5"};
+  } else { const r = C.filo[tur][i], k = cpxSinif(r, tur);
+    d = {ad:r[0], ty:(tur==="ea"?"Tam otomatik robot (EA)":"Yarı manuel robot"), facts:[r[1]==="Tümü"?"Tüm zaman dilimleri":r[1], r[2], r[3]], hak:r[5], kim:r[6], k,
+      ob: k.k==="ozel"?"rgba(167,139,250,.10)":k.k==="pre"?"rgba(245,196,81,.08)":"rgba(226,232,240,.06)",
+      obb: k.k==="ozel"?"rgba(167,139,250,.45)":k.k==="pre"?"rgba(245,196,81,.4)":"rgba(226,232,240,.25)", obc:k.chc}; }
+  const msg = `Merhaba, ${CONFIG.marka} Copy Trade robot filosundaki "${d.ad}" robotunu hesabımda açmak istiyorum.\n• Açılış koşulu: ${d.k.open.big}\nDetayları konuşabilir miyiz?`;
+  let m = $("#cpxPm"); if (!m){ m = document.createElement("div"); m.id = "cpxPm"; m.className = "cpx-pm"; document.body.appendChild(m);
+    m.addEventListener("click", e => { if (e.target === m) m.classList.remove("on"); }); }
+  m.innerHTML = `<div class="cpx-pbox" style="--av:${d.k.av};--cov:${d.k.cov};--ob:${d.ob};--obb:${d.obb};--obc:${d.obc}">
+    <button class="cpx-px" onclick="$('#cpxPm').classList.remove('on')">×</button><div class="cpx-cover"></div>
+    <div class="cpx-pb"><div class="cpx-pav">${esc(CPX_INIT(d.ad))}</div><h4>${esc(d.ad)}</h4><div class="ty">${esc(d.ty)}</div>
+      <div class="cpx-facts">${d.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+      <h5>HAKKINDA</h5><p>${esc(d.hak)}</p>${d.kim?`<h5>KİMLER İÇİN</h5><p>${esc(d.kim)}</p>`:""}
+      <div class="cpx-open"><small>${esc(d.k.open.small)}</small><b>${esc(d.k.open.big)}</b><span>${esc(d.k.open.txt)}</span></div>
+      ${cpxBtn("cpx-go", "Bu robotu hesabımda aç →", msg)}</div></div>`;
+  m.classList.add("on");
+}
+function initCopy(){
+  const C = CONFIG.copySatis; if (!C || !$("#s-copy")) return;
+  const L = C.seviyeler;
+  $("#cpxLad").innerHTML = L.map(s => `<div class="cpx-lv ${s.pop?"rec":""}" style="--lc:${s.renk}">${s.pop?'<span class="tag">ÖNERİLEN</span>':""}
+    <span class="nm">${esc(s.ad)}</span><div class="min">${cpxUsd(s.min)}${s.id==="diamond"?"+":""}</div><div class="sr">${esc(s.sure)} · ${esc(s.robot)}</div>
+    <ul>${s.madde.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`).join("");
+  $("#cpxBots").innerHTML = C.anaRobotlar.map(b => `<div class="cpx-bot" title="Profili aç"><h4>${b.ic} ${esc(b.ad)}</h4><div class="sub">${esc(b.alt)}</div><p>${esc(b.metin)}</p>
+    <div class="ft"><span>${esc(b.seviye)}</span><span class="rk" style="--rc:${b.rc}"><i></i>Risk: ${esc(b.risk)}</span></div></div>`).join("");
+  const td = v => v===true ? '<td class="y">✓</td>' : v===false ? '<td class="n">—</td>' : `<td>${esc(v)}</td>`;
+  $("#cpxTbl").innerHTML = `<tr><th></th>${L.map(s=>`<th style="color:${s.renk}">${esc(s.ad)}</th>`).join("")}</tr>` + C.tablo.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(td).join("")}</tr>`).join("");
+  $("#cpxProf").innerHTML = C.profiller.map(([n,r,c,d]) => `<div class="cpx-pf" style="--pc:${c}"><b>${n} · <span>${r}</span> işlem başı risk</b>${esc(d)}</div>`).join("");
+  const tabs = t => { cpxFeed(t); document.querySelectorAll("[data-cpxt]").forEach(b => b.classList.toggle("on", b.dataset.cpxt === t)); };
+  document.querySelectorAll("[data-cpxt]").forEach(b => b.onclick = () => tabs(b.dataset.cpxt)); tabs("ea");
+  document.querySelectorAll("#cpxBots .cpx-bot").forEach((el,i) => el.onclick = () => cpxProfil("ana", i));
+  $("#cpxFaq").innerHTML = C.sss.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  $("#cpxNote").textContent = C.alt;
+  const amt = $("#cpxAmt"), rng = $("#cpxRng");
+  amt.oninput = () => { rng.value = Math.min(+amt.value||0, 150000); cpxCalc(); };
+  rng.oninput = () => { amt.value = rng.value; cpxCalc(); };
+  document.querySelectorAll(".cpx-qk [data-v]").forEach(b => b.onclick = () => { amt.value = rng.value = b.dataset.v; cpxCalc(); });
+  renderCopyCta();
+}
+function renderCopyCta(){
+  if (!$("#s-copy")) return;
+  $("#cpxWatch").innerHTML = cpxBtn("cpx-go2", "👁 Ana hesabı canlı izle", `Merhaba, ${CONFIG.marka} Copy Trade ana hesabını izleyici (investor) şifresiyle canlı takip etmek istiyorum. Şifreyi iletebilir misiniz?`);
+  $("#cpxEnd").innerHTML = cpxBtn("cpx-go", "Uzmanımla başla →", `Merhaba, ${CONFIG.marka} Copy Trade'e başlamak istiyorum. Seviyemi, robotlarımı ve risk profilimi birlikte belirleyebilir miyiz?`);
+  cpxCalc();
+}
 /* Robot */
 function initRobot(){
   const r = CONFIG.robot;
@@ -2050,7 +2376,7 @@ function initSigs(){
 }
 
 const LOADERS = {
-  home:initHome, islem:()=>{}, chart:initChart, algo:initAlgo, prod:initProd, robot:initRobot, pkg:initPkg, tools:initTools,
+  home:initHome, islem:()=>{}, chart:initChart, algo:initAlgo, prod:initProd, copy:initCopy, robot:initRobot, pkg:initPkg, tools:initTools,
   news:() => {
     tvWidget("newsFeed","timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%"});
     tvWidget("calendar","events",{width:"100%",height:"100%",importanceFilter:"0,1",countryFilter:"us,eu,gb,jp,cn,ch,au,ca,tr"});
@@ -2372,6 +2698,7 @@ function renderUz(){
   if (loaded.home) initHomeKpisOnly();
   if (loaded.pkg) initPkg();
   if (loaded.robot) initRobot();
+  if (loaded.copy) renderCopyCta();
 }
 function initHomeKpisOnly(){
   const u = uzNow();
@@ -2444,7 +2771,7 @@ async function adayKodCoz(v){
 }
 function setAdayGoz(on){
   try{ sessionStorage.setItem("joy_adaygoz", on?"1":"0"); }catch(e){}
-  buildNav(); renderSigs(); renderTrial(true); renderYat(); adayUi(); renderCopyTrade(); renderUclu(); renderLansman();
+  buildNav(); renderSigs(); renderTrial(true); renderYat(); adayUi(); renderCopyTrade(); renderUclu(); renderLansman(); if (loaded.copy) renderCopyCta();
   const cur = (document.querySelector("section.on")||{}).id || "s-home"; applyLocks(cur.replace("s-",""));
   if ($("#smGoz")) { $("#smGoz").textContent = on ? "↩ VIP görünüme dön" : "👁 Aday gözüyle bak"; $("#smGoz").classList.toggle("goz-on", on); }
 }
