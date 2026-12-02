@@ -630,6 +630,53 @@ body:not(.locked) #bvFab{display:inline-flex}
 .pl-go{border:0;cursor:pointer;font:inherit;font-weight:900;font-size:18px;padding:17px 28px;border-radius:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:#1a1405;background:linear-gradient(90deg,#fff3c4,#fcd34d,#f59e0b);box-shadow:0 14px 40px rgba(252,211,77,.45);animation:bvpulse 2s infinite}
 @media (max-width:860px){.pl-in{padding:20px 16px}.pl-hero,.pl-mid{grid-template-columns:1fr}.pl-steps{grid-template-columns:1fr}.pl h2{font-size:38px}.pl-go{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.pl,.pl h2 em,.pl-go{animation:none}}
+/* ===== VIP PROJE KÂR DUYURUSU (CONFIG.projeKar) ===== */
+.pk{position:relative;overflow:hidden;margin-bottom:18px;border-radius:26px;padding:2px;background:linear-gradient(120deg,#22c55e,#fcd34d,#16a34a,#a7f3d0,#22c55e);background-size:300% 100%;animation:hotflow 4s linear infinite;box-shadow:0 24px 70px rgba(34,197,94,.25)}
+.pk-in{position:relative;z-index:1;padding:28px 30px 24px;border-radius:24px;background:radial-gradient(700px 320px at 100% 0%,rgba(34,197,94,.30),transparent 70%),radial-gradient(600px 300px at 0% 0%,rgba(252,211,77,.16),transparent 70%),linear-gradient(160deg,#0b1628,#050b16 75%);overflow:hidden}
+.pk-in:before{content:"KÂR";position:absolute;right:-10px;top:-60px;font:900 230px/1 Inter,sans-serif;color:rgba(74,222,128,.045);pointer-events:none}
+.pk-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:2.5px;color:#04220f;background:linear-gradient(90deg,#4ade80,#fcd34d);padding:6px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(34,197,94,.35)}
+.pk-tag i{width:9px;height:9px;border-radius:50%;background:#04220f;animation:u3blink 1s infinite}
+.pk h2{font:900 52px/1 Inter,sans-serif;letter-spacing:-1px;margin:14px 0 8px;color:#fff}
+.pk h2 small{display:block;font-size:14px;letter-spacing:5px;font-weight:800;color:#86efac;margin-bottom:10px}
+.pk h2 em{font-style:normal;background:linear-gradient(90deg,#fde68a,#fcd34d,#4ade80,#fde68a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kutsh 3s linear infinite}
+.pk-sub{color:#cbd5e1;font-size:15.5px;max-width:720px}
+.pk-sub b{color:#4ade80}
+.pk-big{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:20px}
+.pk-big div{border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pk-big div.g{background:linear-gradient(140deg,#16a34a,#0f7a37);border:0;box-shadow:0 12px 34px rgba(22,163,74,.35)}
+.pk-big span{display:block;font-size:11px;font-weight:900;letter-spacing:1.8px;color:#cfe0f5}
+.pk-big b{display:block;font:900 40px/1.1 Inter,sans-serif;margin-top:4px;color:#4ade80}
+.pk-big div.g b{color:#fff;font-size:46px}
+.pk-big div.y b{color:#fde68a}
+.pk-big p{font-size:12.5px;color:#cfe0f5;margin-top:2px}
+.pk-lad{margin:26px 4px 0}
+.pk-lad>small{display:block;font-size:11px;font-weight:900;letter-spacing:2px;color:#90a0b4;margin-bottom:40px}
+.pk-bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.1)}
+.pk-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#fcd34d,#22c55e)}
+.pk-pt{position:absolute;top:-5px;width:22px;height:22px;border-radius:50%;transform:translateX(-50%);border:3px solid #050b16}
+.pk-now{position:absolute;top:-38px;transform:translateX(-50%);background:#22c55e;color:#04220f;font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;white-space:nowrap;animation:u3float 3s ease-in-out infinite}
+.pk-lb{position:absolute;top:24px;font-size:12px;color:#b6c2d1;white-space:nowrap;line-height:1.35}
+.pk-lb b{display:block;font-size:16px;color:#fff}
+.pk-tb{margin-top:66px;border-radius:18px;overflow:hidden;border:1px solid rgba(252,211,77,.45)}
+.pk-tb h4{font:900 13px/1 Inter,sans-serif;letter-spacing:2px;color:#fde68a;padding:14px 18px;background:rgba(252,211,77,.12)}
+.pk-r{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:10px;align-items:center;padding:13px 18px;border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
+.pk-r .a{font:900 18px/1.1 Inter,sans-serif;color:#fff}.pk-r .a small{display:block;font:600 11.5px Inter,sans-serif;color:#90a0b4;margin-top:3px}
+.pk-r .h{color:#b6c2d1;font-size:13px;line-height:1.6}.pk-r .h b{color:#fff}
+.pk-r .k{text-align:right;font:900 26px/1 Inter,sans-serif;color:#4ade80}.pk-r .k small{display:block;font:700 11.5px Inter,sans-serif;color:#b6c2d1;margin-top:5px}
+.pk-not{font-size:11.5px;color:#7f8fa3;padding:10px 18px 12px;background:rgba(0,0,0,.2)}
+.pk-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;border-radius:20px;padding:18px 20px;background:linear-gradient(120deg,#d4a73a,#f2cf73);color:#0b1f3a}
+.pk-cta .ic{font-size:40px}
+.pk-cta div{flex:1;min-width:240px}
+.pk-cta strong{display:block;font:900 26px/1.1 Inter,sans-serif;letter-spacing:.3px}
+.pk-cta p{font-size:14px;font-weight:700;margin-top:3px}
+.pk-go{border:0;cursor:pointer;font:inherit;font-weight:900;font-size:17px;padding:15px 24px;border-radius:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;color:#fff;background:#0b1f3a;box-shadow:0 10px 26px rgba(11,31,58,.35)}
+.pk-ft{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.pk-ft .uz{display:flex;align-items:center;gap:10px;font-size:13px;color:#cbd5e1}.pk-ft .uz b{color:#fff}
+.pk-ft .av{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:900 14px Inter,sans-serif;color:#1a1405;background:linear-gradient(145deg,#fff3c4,#fcd34d)}
+.pk-ft p{font-size:11.5px;color:#7f8fa3;max-width:620px}
+.pk-upd{font-size:12px;color:#86efac;font-weight:800;letter-spacing:1px}
+@media (max-width:860px){.pk-in{padding:20px 16px}.pk h2{font-size:36px}.pk-big{grid-template-columns:1fr}.pk-r{grid-template-columns:1fr}.pk-r .k{text-align:left}.pk-go{width:100%;justify-content:center}.pk-lb{font-size:10.5px}.pk-lb b{font-size:13px}.pk-lb.pk-h1{top:-40px}.pk-big b,.pk-big div.g b{font-size:32px}.pk-lad>small{margin-bottom:52px}}
+@media (prefers-reduced-motion:reduce){.pk,.pk h2 em,.pk-now{animation:none}}
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
    kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
@@ -873,6 +920,7 @@ body:not(.locked) #bvFab{display:inline-flex}
 
     <div class="trial-bar" id="trialBar" style="display:none"></div>
     <div class="ticker" id="ticker"></div>
+    <div id="pkStrip"></div>
     <div id="plStrip"></div>
     <div id="u3Strip"></div>
 
@@ -880,6 +928,7 @@ body:not(.locked) #bvFab{display:inline-flex}
     <section id="s-home">
       <div class="mcard" id="memberCard" style="display:none"></div>
       <!-- VIP PROJE LANSMANI (kapatmak için CONFIG.lansman.aktif = false) -->
+      <div id="pkHome"></div>
       <div id="plHome"></div>
       <!-- MÜKEMMEL 3'LÜ GÜN (kapatmak için CONFIG.ucluGun.aktif = false) -->
       <div id="u3Home"></div>
@@ -910,6 +959,7 @@ body:not(.locked) #bvFab{display:inline-flex}
     <!-- ============ GRAFİK ============ -->
     <!-- ============ VIP İŞLEMLER ============ -->
     <section id="s-islem">
+      <div id="pkIslem"></div>
       <div id="plIslem"></div>
       <div id="u3Islem"></div>
       <div id="kutIslem"></div>
@@ -1424,6 +1474,32 @@ const CONFIG = {
     alt: "Robotlar ve copy trade kazanç garantisi vermez; sonuçlar piyasa koşullarına, risk profiline ve lot ayarına göre değişir, zarar da edilebilir. Kaldıraçlı işlemler yüksek risk içerir; yatırılan sermayenin tamamı kaybedilebilir. Geçmiş sonuçlar gelecekteki performansın garantisi değildir."
   },
   // VIP PROJE LANSMANI — ana sayfa bandı + üst şerit + açılış ekranı (kapatmak için aktif: false)
+  // VIP PROJE KÂR DUYURUSU — ana sayfa kartı + üst şerit + açılış ekranı (kapatmak için aktif: false)
+  // Fiyat güncellemek için sadece "anlik" ve "guncelleme" satırlarını değiştirin; kâr/yüzdeler kendiliğinden hesaplanır.
+  projeKar: {
+    aktif: true,
+    bitis: "10.12.2026 00:00",              // bu saatten sonra kendiliğinden kalkar (İstanbul)
+    proje: "Intel VIP İşlem Projesi",
+    sembol: "INTEL (INTC)",
+    etiket: "CANLI · VIP PROJE KÂRDA",
+    ust: "VIP MASASININ EN BÜYÜK İŞLEMİ",
+    giris: 54.47,
+    anlik: 62.52,
+    guncelleme: "02.12.2026 10:09",
+    hedef1: 57.19,
+    hedef2: 68.09,
+    asama1Oran: 0.05,                       // 1. aşamada %5'te kâr alındı (teminat × kaldıraç × %5)
+    // [segment, hesap bakiyesi, işleme ayrılan başlangıç teminatı, kaldıraç, hedefte beklenen toplam brüt kâr]
+    paketler: [
+      ["Üst Segment", "1.000.000 USD üzeri", 500000, 20, 4500000],
+      ["Orta Segment", "500.000 – 1.000.000 USD", 500000, 10, 1750000],
+      ["Başlangıç Segmenti", "200.000 – 500.000 USD", 200000, 5, 300000]
+    ],
+    ikinciGiris: "Ana hedef için 2. giriş kontenjanı açıldı. Giriş seviyesi ve hacim için kişisel uzmanınıza hemen yazın.",
+    uzman: "Kd. Uzm. Kemal Kahyaoğlu",
+    uzmanKisa: "KK",
+    alt: "Hedefler proje senaryosudur, kazanç garantisi değildir. Geçmiş sonuçlar gelecekteki sonuçların garantisi değildir. Kaldıraçlı işlemler yüksek risk içerir; 50x kaldıraçta yaklaşık %2'lik ters hareket kullanılan teminatın tamamını eritebilir. Stop seviyesi ve hacim kişisel uzmanla teyit edilmelidir."
+  },
   lansman: {
     aktif: true,
     bitis: "01.12.2026 00:00",              // bu saatten sonra kendiliğinden kalkar (İstanbul)
@@ -2051,6 +2127,83 @@ $("#bvForm").addEventListener("submit", e => {
 });
 $("#bvCancel").onclick = $("#bvClose").onclick = () => $("#bvModal").classList.remove("on");
 $("#bvModal").addEventListener("click", e => { if (e.target.id==="bvModal") $("#bvModal").classList.remove("on"); });
+/* ===== VIP PROJE KÂR DUYURUSU (CONFIG.projeKar) ===== */
+const PKKEY = "joy_pk_gor";
+function pkOn(){ const P = CONFIG.projeKar||{}; if (!P.aktif) return false;
+  const m = (P.bitis||"").match(/(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2})[:.](\d{2})/);
+  return !m || Date.now() < Date.UTC(+m[3], +m[2]-1, +m[1], +m[4]-3, +m[5]); }
+function pkN(v, d){ return Number(v).toLocaleString("tr-TR", {minimumFractionDigits:d, maximumFractionDigits:d}); }
+function pkSeg(p){ const P = CONFIG.projeKar, [ad, bakiye, tem, kal, hedef] = p;
+  const r1 = P.anlik >= P.hedef1 ? (P.asama1Oran||0.05) : (P.anlik/P.giris - 1);
+  const k1 = tem * kal * r1, k2 = P.anlik >= P.hedef1 ? (tem + k1) * kal * (P.anlik/P.hedef1 - 1) : 0;
+  return { ad, bakiye, tem, kal, hedef, k1, k2, top: k1 + k2, getiri: (k1 + k2)/tem*100 }; }
+function pkHesap(){ const P = CONFIG.projeKar, fark = P.anlik - P.giris, oran = fark / P.giris;
+  return { fark, oran, yuzde: oran*100, kalan: (P.hedef2 - P.anlik)/P.anlik*100, seg: (P.paketler||[]).map(pkSeg),
+    yol: Math.max(0, Math.min(100, (P.anlik - P.giris)/(P.hedef2 - P.giris)*100)),
+    h1: Math.max(0, Math.min(100, (P.hedef1 - P.giris)/(P.hedef2 - P.giris)*100)) }; }
+function pkMsg(){ const P = CONFIG.projeKar;
+  return `Merhaba, ${CONFIG.marka} "${P.proje}" 2. girişine katılmak istiyorum 🚀\n• Planladığım katılım tutarı: \n• Giriş seviyesi ve lot planımı iletir misiniz?`; }
+function pkBtn(cls, txt){ return adayView() ? `<button class="${cls}" onclick="openHesap('VIP hesap')">${txt}</button>`
+  : `<a class="${cls}" target="_blank" rel="noopener" href="${waLink(pkMsg())}">${txt}</a>`; }
+function pkGit(){ show('home'); setTimeout(()=>{ const e = $('#pkHome'); if (e) e.scrollIntoView({behavior:'smooth'}); }, 60); }
+function renderProjeKar(){
+  const P = CONFIG.projeKar || {}, on = pkOn();
+  let html = "", strip = "";
+  if (on){
+    const H = pkHesap(), artiY = "+%" + pkN(H.yuzde, 2);
+    const satir = H.seg.map(s => `<div class="pk-r"><div class="a">${s.kal}X · ${esc(s.ad)}<small>Bakiye ${esc(s.bakiye)} · teminat ${pkN(s.tem,0)} $</small></div>
+      <div class="h">1. aşama <b>+${pkN(s.k1,0)} $</b> ✓<br>2. aşama <b>+${pkN(s.k2,0)} $</b></div>
+      <div class="k">+${pkN(s.top,0)} $<small>teminata +%${pkN(s.getiri,0)} · hedefte ${pkN(s.hedef,0)} $</small></div></div>`).join("");
+    const ust = H.seg[0] || {top:0, getiri:0, kal:0};
+    html = `<div class="pk"><div class="pk-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="pk-tag"><i></i>${esc(P.etiket)}</span><span class="pk-upd">Son fiyat: ${esc(P.guncelleme)}</span></div>
+      <h2><small>🏆 ${esc(P.ust)}</small>${esc(P.sembol)} VIP PROJESİ<br><em>ACAYİP KÂRDA</em></h2>
+      <p class="pk-sub">${pkN(P.giris,2)} $'dan toplu girdik, %5'te ${pkN(P.hedef1,2)} $'da kâr aldık ✓ Teminat + kârla ${pkN(P.hedef1,2)} $'dan 2. aşamaya girdik. Intel şu an <b>${pkN(P.anlik,2)} $</b> — ana hedef ${pkN(P.hedef2,2)} $.</p>
+      <div class="pk-big">
+        <div class="g"><span>${ust.kal}X ÜST SEGMENT · ANLIK KÂR</span><b>+${pkN(ust.top,0)} $</b><p>${pkN(ust.tem,0)} $ teminatla · teminata +%${pkN(ust.getiri,0)}</p></div>
+        <div><span>INTEL HİSSE</span><b>${artiY}</b><p>Girişten bu yana · hisse başı +${pkN(H.fark,2)} $</p></div>
+        <div class="y"><span>ANA HEDEFE KALAN</span><b>+%${pkN(H.kalan,1)}</b><p>${pkN(P.hedef2,2)} $ (+%25)</p></div>
+      </div>
+      <div class="pk-lad"><small>GİRİŞTEN ANA HEDEFE — YOLUN %${pkN(H.yol,0)}'U TAMAM</small>
+        <div class="pk-bar"><div class="pk-fill" style="width:${H.yol}%"></div>
+          <div class="pk-pt" style="left:0;background:#fcd34d"></div>
+          <div class="pk-pt" style="left:${H.h1}%;background:#22c55e"></div>
+          <div class="pk-pt" style="left:${H.yol}%;background:#fff;border-color:#22c55e"></div>
+          <div class="pk-pt" style="left:100%;background:rgba(255,255,255,.25)"></div>
+          <div class="pk-now" style="left:${H.yol}%">ŞU AN ${pkN(P.anlik,2)} $</div>
+          <div class="pk-lb" style="left:0"><b>${pkN(P.giris,2)} $</b>Toplu giriş</div>
+          <div class="pk-lb pk-h1" style="left:${H.h1}%;transform:translateX(-30%)"><b style="color:#4ade80">${pkN(P.hedef1,2)} $ ✓</b>Kâr alındı · 2. aşama</div>
+          <div class="pk-lb" style="right:0;text-align:right"><b style="color:#fde68a">${pkN(P.hedef2,2)} $</b>Ana hedef</div>
+        </div></div>
+      <div class="pk-tb"><h4>SEGMENTİNE GÖRE ANLIK KÂR (KALDIRAÇLI)</h4>${satir}
+        <div class="pk-not">Hesaplama: 1. aşama kârı = teminat × kaldıraç × %5 (${pkN(P.giris,2)} → ${pkN(P.hedef1,2)} $). 2. aşama kârı = (teminat + 1. aşama kârı) × kaldıraç × ${pkN(P.hedef1,2)} $'dan ${pkN(P.anlik,2)} $'a yükseliş (+%${pkN((P.anlik/P.hedef1-1)*100,2)}). Her iki aşamada aynı kaldıraç; spread, komisyon ve swap hariç brüt tutarlardır. "Hedefte" sütunu proje dosyasındaki senaryodur.</div></div>
+      <div class="pk-cta"><div class="ic">🚀</div><div><strong>2. GİRİŞLER AÇIK</strong><p>${esc(P.ikinciGiris)}</p></div>${pkBtn("pk-go","2. girişe katıl →")}</div>
+      <div class="pk-ft"><div class="uz"><div class="av">${esc(P.uzmanKisa||"KK")}</div><div>Canlı işlem yönetimi<br><b>${esc(P.uzman)}</b></div></div><p>${esc(P.alt)}</p></div>
+    </div></div>`;
+    const parca = `<span>🇺🇸 <b>INTEL VIP PROJESİ</b></span><span>📈 <b>${artiY} KÂRDA</b></span><span>💰 ${ust.kal}X üst segment <b>+${pkN(ust.top,0)} $</b></span><span>✓ İlk hedef ${pkN(P.hedef1,2)} $ geldi</span><span>🚀 <b>2. GİRİŞLER AÇIK</b></span>`;
+    strip = `<div class="u3s" onclick="pkGit()"><div class="u3s-b" style="background:linear-gradient(90deg,#16a34a,#22c55e)"><i></i>VIP PROJE KÂRDA</div>
+      <div class="u3s-t"><div>${parca}${parca}</div></div></div>`;
+  }
+  [["#pkHome",html],["#pkIslem",html],["#pkStrip",strip]].forEach(([id,h]) => { const el = $(id); if (el && el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; } });
+}
+function pkAcilis(){
+  const P = CONFIG.projeKar || {}; if (!pkOn()) return;
+  const bugun = new Date().toDateString(); try{ if (localStorage.getItem(PKKEY) === bugun) return; }catch(_){}
+  const H = pkHesap();
+  let m = $("#pkm"); if (!m){ m = document.createElement("div"); m.id = "pkm"; m.className = "u3m"; document.body.appendChild(m); }
+  m.innerHTML = `<div class="u3m-box" style="background:linear-gradient(120deg,#22c55e,#fcd34d,#16a34a,#22c55e);background-size:300% 100%"><button class="u3m-x" onclick="pkKapat()">×</button><div class="u3m-in">
+    <span class="pk-tag" style="margin-bottom:14px"><i></i>${esc(P.etiket)}</span>
+    <h3 style="font-size:30px">INTEL VIP PROJESİ<br>ACAYİP KÂRDA</h3><span class="u3m-k" style="color:#86efac">${esc(P.ust)}</span>
+    <ul><li class="star"><span>💰</span>${(H.seg[0]||{}).kal}X üst segment anlık kâr<em style="font-size:18px;color:#4ade80">+${pkN((H.seg[0]||{}).top||0,0)} $</em></li>
+      <li><span>📈</span>Intel girişten bu yana<em style="color:#4ade80">+%${pkN(H.yuzde,2)}</em></li>
+      <li><span>✅</span>%5'te kâr alındı, 2. aşama açıldı<em>${pkN(P.hedef1,2)} $</em></li>
+      <li><span>🎯</span>Ana hedef ${pkN(P.hedef2,2)} $<em>+%${pkN(H.kalan,1)} kaldı</em></li>
+      <li class="star"><span>🚀</span>2. girişler açık<em>kontenjan sınırlı</em></li></ul>
+    <div class="u3m-go">${pkBtn("u3-all","🚀 2. girişe katıl")}<button class="u3m-see" onclick="pkKapat();pkGit()">Kâr tablosunu gör</button></div>
+  </div></div>`;
+  m.classList.add("on"); m.onclick = e => { if (e.target === m) pkKapat(); };
+}
+function pkKapat(){ const m = $("#pkm"); if (m) m.classList.remove("on"); try{ localStorage.setItem(PKKEY, new Date().toDateString()); }catch(_){} }
 /* ===== VIP PROJE LANSMANI (CONFIG.lansman) ===== */
 const PLKEY = "joy_pl_gor";
 function plOn(){ const L = CONFIG.lansman||{}; if (!L.aktif) return false;
@@ -2342,7 +2495,7 @@ function renderSigs(){
   const act = SIGS.filter(s => ["aktif","bekle","karda"].includes(s.stKey));
   if (sigFirst && SIGS.length){ sigFirst = false; if (!act.length){ sigFilter = "kapali"; document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x.dataset.f==="kapali")); } }
   ["#cdHome","#cdIslem"].forEach(s => { const b=$(s); if (b) b.dataset.done = ""; });
-  renderCountdown(); renderKutlama(); renderBv(); renderCopyTrade(); renderUclu(); renderLansman(); if (!cdTimer) cdTimer = setInterval(() => { renderCountdown(); renderKutlama(); u3Tick(); }, 1000);
+  renderCountdown(); renderKutlama(); renderBv(); renderCopyTrade(); renderUclu(); renderLansman(); renderProjeKar(); if (!cdTimer) cdTimer = setInterval(() => { renderCountdown(); renderKutlama(); u3Tick(); }, 1000);
   const list = sigFilter==="aktif" ? act : sigFilter==="kapali" ? SIGS.filter(s=>!["aktif","bekle","karda"].includes(s.stKey)) : SIGS;
   $("#sigList").innerHTML = list.length ? list.map(sigCard).join("") :
     `<div class="card empty" style="grid-column:1/-1"><div style="font-size:34px">🎯</div><h3 style="margin:8px 0 4px">${sigFilter==="aktif"?"Şu an aktif işlem önerisi yok":"Henüz kayıt yok"}</h3><div>Yeni öneriler paylaşıldığında burada görünür. Sayfa otomatik yenilenir.</div></div>`;
@@ -2414,7 +2567,7 @@ function boot(){
   tvWidget("ticker","ticker-tape",{symbols:CONFIG.semboller.map(s=>({proName:s.tv,title:s.ad})),showSymbolLogo:true,displayMode:"adaptive"});
   greet(); tickClock(); setInterval(tickClock, 30000);
   initSigs(); loadSigs(); setInterval(loadSigs, 60000);
-  renderUclu(); renderLansman(); setTimeout(() => { if (!$("#yatModal").classList.contains("on")) { u3Acilis(); plAcilis(); } }, 2600);   // Mükemmel 3'lü Gün açılış ekranı (günde 1 kez)
+  renderUclu(); renderLansman(); renderProjeKar(); setTimeout(() => { if (!$("#yatModal").classList.contains("on")) { u3Acilis(); plAcilis(); pkAcilis(); } }, 2600);   // Mükemmel 3'lü Gün açılış ekranı (günde 1 kez)
   $("#anZoom").onclick = () => $("#anZoom").classList.remove("on");
   loadAnaliz(); setInterval(loadAnaliz, 300000);
   setInterval(() => { const st = ANS.map(anArch).join(); if (st !== renderAnaliz.st){ renderAnaliz.st = st; renderAnaliz.sel = false; renderAnaliz(); } }, 60000);
@@ -2771,7 +2924,7 @@ async function adayKodCoz(v){
 }
 function setAdayGoz(on){
   try{ sessionStorage.setItem("joy_adaygoz", on?"1":"0"); }catch(e){}
-  buildNav(); renderSigs(); renderTrial(true); renderYat(); adayUi(); renderCopyTrade(); renderUclu(); renderLansman(); if (loaded.copy) renderCopyCta();
+  buildNav(); renderSigs(); renderTrial(true); renderYat(); adayUi(); renderCopyTrade(); renderUclu(); renderLansman(); renderProjeKar(); if (loaded.copy) renderCopyCta();
   const cur = (document.querySelector("section.on")||{}).id || "s-home"; applyLocks(cur.replace("s-",""));
   if ($("#smGoz")) { $("#smGoz").textContent = on ? "↩ VIP görünüme dön" : "👁 Aday gözüyle bak"; $("#smGoz").classList.toggle("goz-on", on); }
 }
