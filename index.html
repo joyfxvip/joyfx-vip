@@ -677,6 +677,27 @@ body:not(.locked) #bvFab{display:inline-flex}
 .pk-upd{font-size:12px;color:#86efac;font-weight:800;letter-spacing:1px}
 @media (max-width:860px){.pk-in{padding:20px 16px}.pk h2{font-size:36px}.pk-big{grid-template-columns:1fr}.pk-r{grid-template-columns:1fr}.pk-r .k{text-align:left}.pk-go{width:100%;justify-content:center}.pk-lb{font-size:10.5px}.pk-lb b{font-size:13px}.pk-lb.pk-h1{top:-40px}.pk-big b,.pk-big div.g b{font-size:32px}.pk-lad>small{margin-bottom:52px}}
 @media (prefers-reduced-motion:reduce){.pk,.pk h2 em,.pk-now{animation:none}}
+/* ===== INTEL 2. GİRİŞ ===== */
+.g2 .pk-in:before{content:"2."}
+.g2-adim{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.g2-adim div{border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.g2-adim i{display:inline-flex;width:28px;height:28px;border-radius:9px;align-items:center;justify-content:center;font:900 14px Inter,sans-serif;font-style:normal;color:#04220f;background:linear-gradient(145deg,#4ade80,#fcd34d);margin-bottom:8px}
+.g2-adim b{display:block;font-size:15px;color:#fff}
+.g2-adim p{font-size:12.5px;color:#b6c2d1;margin-top:3px}
+.g2-bag{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;border-radius:18px;padding:16px 18px;cursor:pointer;background:linear-gradient(120deg,rgba(59,130,246,.16),rgba(34,197,94,.10));border:1px solid rgba(96,165,250,.55);transition:transform .15s}
+.g2-bag:hover{transform:translateY(-2px)}
+.g2-bag-ic{font-size:30px}
+.g2-bag-t{flex:1;min-width:200px}
+.g2-bag-t small{display:block;font-size:11px;font-weight:900;letter-spacing:2px;color:#93c5fd}
+.g2-bag-t b{display:block;font:900 22px/1.2 Inter,sans-serif;color:#fff;margin-top:3px}
+.g2-buy{font-size:13px;padding:3px 10px;border-radius:8px;background:#16a34a;color:#fff;vertical-align:middle;margin-left:6px}
+.g2-bag-t p{font-size:12.5px;color:#cbd5e1;margin-top:3px}
+.g2-bag-l{display:flex;gap:10px}
+.g2-bag-l div{min-width:96px;text-align:center;border-radius:12px;padding:8px 12px;background:rgba(0,0,0,.25)}
+.g2-bag-l span{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.5px;color:#90a0b4}
+.g2-bag-l b{display:block;font:900 20px/1.2 Inter,sans-serif;color:#4ade80}
+.g2-bag-l div+div b{color:#f87171}
+@media (max-width:860px){.g2-adim{grid-template-columns:1fr}.g2-bag-l{width:100%}.g2-bag-l div{flex:1}}
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
    kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
@@ -1478,7 +1499,7 @@ const CONFIG = {
   // Fiyat güncellemek için sadece "anlik" ve "guncelleme" satırlarını değiştirin; kâr/yüzdeler kendiliğinden hesaplanır.
   projeKar: {
     aktif: true,
-    bitis: "10.12.2026 00:00",              // bu saatten sonra kendiliğinden kalkar (İstanbul)
+    bitis: "14.12.2026 00:00",              // bu saatten sonra kendiliğinden kalkar (İstanbul)
     proje: "Intel VIP İşlem Projesi",
     sembol: "INTEL (INTC)",
     etiket: "CANLI · VIP PROJE KÂRDA",
@@ -1495,6 +1516,15 @@ const CONFIG = {
       ["Orta Segment", "500.000 – 1.000.000 USD", 500000, 10, 1750000],
       ["Başlangıç Segmenti", "200.000 – 500.000 USD", 200000, 5, 300000]
     ],
+    // 2. GİRİŞ DUYURUSU (7 Aralık 2026). Kâr kartına dönmek için mod satırını silin.
+    mod: "giris2",
+    giris2: {
+      etiket: "CANLI · 2. GİRİŞLER AÇILDI",
+      tarih: "07.12.2026",
+      bolge: "58 $ altı",
+      bagli: { ad: "NASDAQ 100", yon: "BUY", tp: 26970, sl: 26300,
+               not: "Intel 2. girişiyle bağlantılı teknoloji işlemi. Lot ve teminat için uzmanınızla görüşün." }
+    },
     ikinciGiris: "Ana hedef için 2. giriş kontenjanı açıldı. Giriş seviyesi ve hacim için kişisel uzmanınıza hemen yazın.",
     uzman: "Kd. Uzm. Kemal Kahyaoğlu",
     uzmanKisa: "KK",
@@ -2128,7 +2158,7 @@ $("#bvForm").addEventListener("submit", e => {
 $("#bvCancel").onclick = $("#bvClose").onclick = () => $("#bvModal").classList.remove("on");
 $("#bvModal").addEventListener("click", e => { if (e.target.id==="bvModal") $("#bvModal").classList.remove("on"); });
 /* ===== VIP PROJE KÂR DUYURUSU (CONFIG.projeKar) ===== */
-const PKKEY = "joy_pk_gor";
+const PKKEY = "joy_pk2_gor";
 function pkOn(){ const P = CONFIG.projeKar||{}; if (!P.aktif) return false;
   const m = (P.bitis||"").match(/(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2})[:.](\d{2})/);
   return !m || Date.now() < Date.UTC(+m[3], +m[2]-1, +m[1], +m[4]-3, +m[5]); }
@@ -2147,6 +2177,7 @@ function pkBtn(cls, txt){ return adayView() ? `<button class="${cls}" onclick="o
   : `<a class="${cls}" target="_blank" rel="noopener" href="${waLink(pkMsg())}">${txt}</a>`; }
 function pkGit(){ show('home'); setTimeout(()=>{ const e = $('#pkHome'); if (e) e.scrollIntoView({behavior:'smooth'}); }, 60); }
 function renderProjeKar(){
+  if ((CONFIG.projeKar||{}).mod === "giris2") return renderGiris2();
   const P = CONFIG.projeKar || {}, on = pkOn();
   let html = "", strip = "";
   if (on){
@@ -2187,6 +2218,7 @@ function renderProjeKar(){
   [["#pkHome",html],["#pkIslem",html],["#pkStrip",strip]].forEach(([id,h]) => { const el = $(id); if (el && el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; } });
 }
 function pkAcilis(){
+  if ((CONFIG.projeKar||{}).mod === "giris2") return g2Acilis();
   const P = CONFIG.projeKar || {}; if (!pkOn()) return;
   const bugun = new Date().toDateString(); try{ if (localStorage.getItem(PKKEY) === bugun) return; }catch(_){}
   const H = pkHesap();
@@ -2204,6 +2236,62 @@ function pkAcilis(){
   m.classList.add("on"); m.onclick = e => { if (e.target === m) pkKapat(); };
 }
 function pkKapat(){ const m = $("#pkm"); if (m) m.classList.remove("on"); try{ localStorage.setItem(PKKEY, new Date().toDateString()); }catch(_){} }
+/* ===== INTEL 2. GİRİŞ DUYURUSU (CONFIG.projeKar.mod = "giris2") ===== */
+function g2Msg(){ const P = CONFIG.projeKar, G = P.giris2;
+  return `Merhaba, ${CONFIG.marka} "${P.proje}" 2. giriş bilgilerini almak istiyorum 🚀\n• Giriş bölgesi: ${G.bolge}\n• Gerekli teminat ve lot planımı iletir misiniz?`; }
+function g2Btn(cls, txt){ return adayView() ? `<button class="${cls}" onclick="openHesap('VIP hesap')">${txt}</button>`
+  : `<a class="${cls}" target="_blank" rel="noopener" href="${waLink(g2Msg())}">${txt}</a>`; }
+function g2Bagli(){ const B = (CONFIG.projeKar.giris2||{}).bagli; if (!B) return "";
+  const kilit = adayView(), bl = kilit ? ' class="blurx"' : '';
+  return `<div class="g2-bag" onclick="show('islem')"><div class="g2-bag-ic">🔗</div>
+    <div class="g2-bag-t"><small>BAĞLANTILI VIP İŞLEM</small><b>${esc(B.ad)} <span class="g2-buy">${esc(B.yon)}</span></b>
+    <p>${esc(B.not)}</p></div>
+    <div class="g2-bag-l"><div><span>HEDEF</span><b${bl}>${kilit ? "•••••" : pkN(B.tp,0)}</b></div><div><span>STOP</span><b${bl}>${kilit ? "•••••" : pkN(B.sl,0)}</b></div></div></div>`; }
+function renderGiris2(){
+  const P = CONFIG.projeKar, G = P.giris2 || {}, on = pkOn();
+  let html = "", strip = "";
+  if (on){
+    html = `<div class="pk g2"><div class="pk-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="pk-tag"><i></i>${esc(G.etiket)}</span><span class="pk-upd">${esc(G.tarih)}</span></div>
+      <h2><small>🏆 ${esc(P.ust)}</small>${esc(P.sembol)} VIP PROJESİ<br><em>2. GİRİŞLER AÇILDI</em></h2>
+      <p class="pk-sub">1. aşamada ${pkN(P.giris,2)} $'dan toplu girdik, %5 hedef <b>${pkN(P.hedef1,2)} $ geldi ✓</b> Şimdi ana hedef ${pkN(P.hedef2,2)} $ için 2. giriş kontenjanı açıldı.</p>
+      <div class="pk-big">
+        <div class="g"><span>2. GİRİŞ BÖLGESİ</span><b>${esc(G.bolge)}</b><p>Giriş bilgileri özelden verilir</p></div>
+        <div class="y"><span>ANA HEDEF</span><b>${pkN(P.hedef2,2)} $</b><p>Proje senaryosu</p></div>
+        <div><span>1. AŞAMA</span><b>✓ %5</b><p>${pkN(P.giris,2)} → ${pkN(P.hedef1,2)} $ kâr alındı</p></div>
+      </div>
+      <div class="g2-adim">
+        <div><i>1</i><b>Giriş bilgilerini özelden isteyin</b><p>Seviye ve zamanlama kişisel uzmanınız tarafından size özel iletilir.</p></div>
+        <div><i>2</i><b>Teminatı uzmanınızla belirleyin</b><p>Gerekli teminat ve lot, hesabınıza ve segmentinize göre planlanır.</p></div>
+        <div><i>3</i><b>Kontenjan sınırlı</b><p>2. giriş kontenjanı dolmadan yerinizi ayırtın.</p></div>
+      </div>
+      ${g2Bagli()}
+      <div class="pk-cta"><div class="ic">🚀</div><div><strong>2. GİRİŞ BİLGİLERİNİ İSTE</strong><p>Giriş bölgesi ${esc(G.bolge)}. Seviye, teminat ve lot için kişisel uzmanınıza hemen yazın.</p></div>${g2Btn("pk-go","Bilgileri iste →")}</div>
+      <div class="pk-ft"><div class="uz"><div class="av">${esc(P.uzmanKisa||"KK")}</div><div>Canlı işlem yönetimi<br><b>${esc(P.uzman)}</b></div></div><p>${esc(P.alt)}</p></div>
+    </div></div>`;
+    const B = G.bagli || {};
+    const parca = `<span>🇺🇸 <b>INTEL VIP PROJESİ</b></span><span>🚀 <b>2. GİRİŞLER AÇILDI</b></span><span>🎯 Giriş bölgesi <b>${esc(G.bolge)}</b></span><span>📩 Giriş bilgilerini özelden isteyin</span>${B.ad ? `<span>🔗 Bağlantılı işlem: <b>${esc(B.ad)} ${esc(B.yon)}</b></span>` : ""}`;
+    strip = `<div class="u3s" onclick="pkGit()"><div class="u3s-b" style="background:linear-gradient(90deg,#16a34a,#22c55e)"><i></i>2. GİRİŞLER AÇIK</div>
+      <div class="u3s-t"><div>${parca}${parca}</div></div></div>`;
+  }
+  [["#pkHome",html],["#pkIslem",html],["#pkStrip",strip]].forEach(([id,h]) => { const el = $(id); if (el && el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; } });
+}
+function g2Acilis(){
+  const P = CONFIG.projeKar || {}, G = P.giris2 || {}; if (!pkOn()) return;
+  const bugun = new Date().toDateString(); try{ if (localStorage.getItem(PKKEY) === bugun) return; }catch(_){}
+  const B = G.bagli || {}, kilit = adayView();
+  let m = $("#pkm"); if (!m){ m = document.createElement("div"); m.id = "pkm"; m.className = "u3m"; document.body.appendChild(m); }
+  m.innerHTML = `<div class="u3m-box" style="background:linear-gradient(120deg,#22c55e,#fcd34d,#16a34a,#22c55e);background-size:300% 100%"><button class="u3m-x" onclick="pkKapat()">×</button><div class="u3m-in">
+    <span class="pk-tag" style="margin-bottom:14px"><i></i>${esc(G.etiket)}</span>
+    <h3 style="font-size:30px">INTEL VIP PROJESİ<br>2. GİRİŞLER AÇILDI</h3><span class="u3m-k" style="color:#86efac">${esc(P.ust)}</span>
+    <ul><li class="star"><span>🎯</span>2. giriş bölgesi<em style="font-size:18px;color:#4ade80">${esc(G.bolge)}</em></li>
+      <li><span>📩</span>Giriş bilgileri<em>özelden istenir</em></li>
+      <li><span>🛡️</span>Gerekli teminat<em>uzmanınızla</em></li>
+      ${B.ad ? `<li class="star"><span>🔗</span>Bağlantılı işlem: ${esc(B.ad)} ${esc(B.yon)}<em${kilit ? ' class="blurx"' : ''}>${kilit ? "•••" : "TP " + pkN(B.tp,0)}</em></li>` : ""}</ul>
+    <div class="u3m-go">${g2Btn("u3-all","🚀 Giriş bilgilerini iste")}<button class="u3m-see" onclick="pkKapat();pkGit()">Detayları gör</button></div>
+  </div></div>`;
+  m.classList.add("on"); m.onclick = e => { if (e.target === m) pkKapat(); };
+}
 /* ===== VIP PROJE LANSMANI (CONFIG.lansman) ===== */
 const PLKEY = "joy_pl_gor";
 function plOn(){ const L = CONFIG.lansman||{}; if (!L.aktif) return false;
