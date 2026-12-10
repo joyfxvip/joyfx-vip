@@ -95,3 +95,24 @@ Beklentimiz, NASDAQ'ın bu bölgeye ulaşmasının ardından güçlü bir alım 
 Bugünkü fiyat seviyelerinden hesaplandığında bu senaryo, önemli bir aşağı yönlü hareket potansiyeli barındırıyor. Söz konusu hareketin tek yönlü kazanç potansiyeli kadar, fiyatın talep bölgesinden tepki vermesiyle oluşabilecek ikinci yönlü fırsatlar da toplam işlem stratejisinin önemli bir parçasını oluşturuyor.
 
 Özetle: NASDAQ'da henüz düşüşün sona erdiğini söylemek için yeterli teknik teyit bulunmuyor. Öncelikli beklentimiz 24.963 seviyesinin test edilmesi, ardından bu bölgeden gelecek hacim ve fiyat tepkisinin izlenmesi. Asıl önemli olan ise düşüşün nerede duracağı kadar, bu bölgeden nasıl bir toparlanma geleceği.
+---
+TARİH: 10.12.2026
+UZMAN: Oktay Demirhan
+UNVAN: VIP Uzman
+SEMBOL: XAUUSD
+DESTEK: 3.650
+HEDEF: 4.000
+GÖRSEL: analiz/altin-1012-destek.jpg
+BAŞLIK: Altın neden bu kadar sert düşüyor? 3.650 $ kritik destek, hedef 4.000 $
+METİN:
+Altın tarafında son 10 gün içerisinde yaklaşık 300 dolarlık oldukça sert bir geri çekilme yaşandı. Grafikte de görüldüğü üzere, düşüşün devamında 3.650 dolar seviyesi kritik destek bölgesi olarak öne çıkıyor. Peki altın neden bu kadar sert düşüyor?
+
+Bu düşüşün arkasında iki temel neden bulunuyor. İlki, ABD faiz politikası. FED son kararında faizleri sabit tutmuş olsa da ABD'de reel faizlerin yüksek seyretmesi altın üzerinde baskı oluşturuyor. Ayrıca FED'in önümüzdeki toplantılarda faiz artırımına açık bir politika izlemesi ihtimali de altına yönelik talebi sınırlıyor.
+
+İkinci önemli neden ise ABD-İran savaşı ve beraberinde getirdiği enerji krizi. Petrol üretimi ve arzında yaşanan aksaklıklar, petrol fiyatlarını yukarı taşırken dolar endeksinin (DXY) de güçlenmesine katkı sağlıyor. Dolardaki değer kazancı, altın gibi dolar bazlı varlıklar üzerinde baskı yaratıyor. Dolayısıyla her savaş döneminde altının yükseleceği düşüncesi, mevcut koşullarda geçerliliğini korumuyor.
+
+Peki bundan sonra ne olabilir?
+
+3.650 dolar bölgesinden gelebilecek olası bir tepki alımı, altın fiyatlarında yeniden yükselişin önünü açabilir. Bu senaryoda ilk önemli hedef 4.000 dolar seviyesi olarak öne çıkıyor. Söz konusu hareket, mevcut seviyelerden yaklaşık 350 dolarlık bir yükseliş anlamına geliyor.
+
+Bu da 1 lotluk pozisyonda, lot büyüklüğü ve işlem koşullarına bağlı olarak yaklaşık 35.000 dolarlık brüt kazanç potansiyeli demek. 3.650 dolar desteğinin korunması ve alıcıların yeniden piyasaya girmesi bu hedefimizin gerçekleşmesi açısından oldukça belirleyici olacak.
