@@ -1522,8 +1522,8 @@ const CONFIG = {
       etiket: "CANLI · 2. GİRİŞLER AÇILDI",
       tarih: "07.12.2026",
       bolge: "58 $ altı",
-      bagli: { ad: "NASDAQ 100", yon: "BUY", tp: 26970, sl: 26300,
-               not: "Intel 2. girişiyle bağlantılı teknoloji işlemi. Lot ve teminat için uzmanınızla görüşün." }
+      bagli: { ad: "NASDAQ 100", yon: "BUY", tp: 26970, sl: 26300, durum: "TP",
+               not: "Intel 2. girişiyle bağlantılı Nasdaq 100 alış işlemimiz 26.970 hedefine ulaştı. VIP yatırımcılarımıza tebrikler!" }
     },
     ikinciGiris: "Ana hedef için 2. giriş kontenjanı açıldı. Giriş seviyesi ve hacim için kişisel uzmanınıza hemen yazın.",
     uzman: "Kd. Uzm. Kemal Kahyaoğlu",
@@ -2244,9 +2244,9 @@ function g2Btn(cls, txt){ return adayView() ? `<button class="${cls}" onclick="o
 function g2Bagli(){ const B = (CONFIG.projeKar.giris2||{}).bagli; if (!B) return "";
   const kilit = adayView(), bl = kilit ? ' class="blurx"' : '';
   return `<div class="g2-bag" onclick="show('islem')"><div class="g2-bag-ic">🔗</div>
-    <div class="g2-bag-t"><small>BAĞLANTILI VIP İŞLEM</small><b>${esc(B.ad)} <span class="g2-buy">${esc(B.yon)}</span></b>
+    <div class="g2-bag-t"><small>BAĞLANTILI VIP İŞLEM</small><b>${esc(B.ad)} <span class="g2-buy">${esc(B.yon)}</span>${B.durum === "TP" ? ' <span class="g2-buy" style="background:#fcd34d;color:#1a1405">✅ HEDEF GELDİ</span>' : ""}</b>
     <p>${esc(B.not)}</p></div>
-    <div class="g2-bag-l"><div><span>HEDEF</span><b${bl}>${kilit ? "•••••" : pkN(B.tp,0)}</b></div><div><span>STOP</span><b${bl}>${kilit ? "•••••" : pkN(B.sl,0)}</b></div></div></div>`; }
+    <div class="g2-bag-l"><div><span>HEDEF${B.durum === "TP" ? " ✓" : ""}</span><b${B.durum === "TP" ? "" : bl}>${kilit && B.durum !== "TP" ? "•••••" : pkN(B.tp,0)}</b></div><div><span>STOP</span><b${bl}>${kilit ? "•••••" : pkN(B.sl,0)}</b></div></div></div>`; }
 function renderGiris2(){
   const P = CONFIG.projeKar, G = P.giris2 || {}, on = pkOn();
   let html = "", strip = "";
@@ -2270,7 +2270,7 @@ function renderGiris2(){
       <div class="pk-ft"><div class="uz"><div class="av">${esc(P.uzmanKisa||"KK")}</div><div>Canlı işlem yönetimi<br><b>${esc(P.uzman)}</b></div></div><p>${esc(P.alt)}</p></div>
     </div></div>`;
     const B = G.bagli || {};
-    const parca = `<span>🇺🇸 <b>INTEL VIP PROJESİ</b></span><span>🚀 <b>2. GİRİŞLER AÇILDI</b></span><span>🎯 Giriş bölgesi <b>${esc(G.bolge)}</b></span><span>📩 Giriş bilgilerini özelden isteyin</span>${B.ad ? `<span>🔗 Bağlantılı işlem: <b>${esc(B.ad)} ${esc(B.yon)}</b></span>` : ""}`;
+    const parca = `<span>🇺🇸 <b>INTEL VIP PROJESİ</b></span><span>🚀 <b>2. GİRİŞLER AÇILDI</b></span><span>🎯 Giriş bölgesi <b>${esc(G.bolge)}</b></span><span>📩 Giriş bilgilerini özelden isteyin</span>${B.ad ? `<span>🔗 Bağlantılı işlem: <b>${esc(B.ad)} ${esc(B.yon)}</b>${B.durum === "TP" ? " ✅ <b>HEDEF GELDİ</b>" : ""}</span>` : ""}`;
     strip = `<div class="u3s" onclick="pkGit()"><div class="u3s-b" style="background:linear-gradient(90deg,#16a34a,#22c55e)"><i></i>2. GİRİŞLER AÇIK</div>
       <div class="u3s-t"><div>${parca}${parca}</div></div></div>`;
   }
@@ -2287,7 +2287,7 @@ function g2Acilis(){
     <ul><li class="star"><span>🎯</span>2. giriş bölgesi<em style="font-size:18px;color:#4ade80">${esc(G.bolge)}</em></li>
       <li><span>📩</span>Giriş bilgileri<em>özelden istenir</em></li>
       <li><span>🛡️</span>Gerekli teminat<em>uzmanınızla</em></li>
-      ${B.ad ? `<li class="star"><span>🔗</span>Bağlantılı işlem: ${esc(B.ad)} ${esc(B.yon)}<em${kilit ? ' class="blurx"' : ''}>${kilit ? "•••" : "TP " + pkN(B.tp,0)}</em></li>` : ""}</ul>
+      ${B.ad ? `<li class="star"><span>🔗</span>Bağlantılı işlem: ${esc(B.ad)} ${esc(B.yon)}<em${kilit && B.durum !== "TP" ? ' class="blurx"' : ''}>${B.durum === "TP" ? "✅ " + pkN(B.tp,0) + " geldi" : kilit ? "•••" : "TP " + pkN(B.tp,0)}</em></li>` : ""}</ul>
     <div class="u3m-go">${g2Btn("u3-all","🚀 Giriş bilgilerini iste")}<button class="u3m-see" onclick="pkKapat();pkGit()">Detayları gör</button></div>
   </div></div>`;
   m.classList.add("on"); m.onclick = e => { if (e.target === m) pkKapat(); };
