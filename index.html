@@ -711,9 +711,14 @@ body:not(.locked) #bvFab{display:inline-flex}
 .cpp h2 em{font-style:normal;background:linear-gradient(90deg,#fde68a,#4ade80,#38bdf8,#fde68a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kutsh 4s linear infinite}
 .cpp-sub{position:relative;color:#b6c2d1;font-size:15px;max-width:760px}
 /* tahmin oyunu */
-.cpp-q{position:relative;margin-top:22px;border-radius:20px;padding:20px;background:rgba(255,255,255,.04);border:1px dashed rgba(252,211,77,.45)}
-.cpp-q b{display:block;font:900 19px Inter,sans-serif;color:#fde68a}
-.cpp-q p{color:#b6c2d1;font-size:13.5px;margin-top:4px}
+.cpp-q{position:relative;margin-top:22px;border-radius:22px;padding:24px 22px;text-align:center;background:linear-gradient(160deg,rgba(252,211,77,.10),rgba(255,255,255,.02));border:2px solid rgba(252,211,77,.55);animation:cppGlow 2.2s ease-in-out infinite}
+@keyframes cppGlow{50%{box-shadow:0 0 0 6px rgba(252,211,77,.12),0 0 40px rgba(252,211,77,.25)}}
+.cpp-q .ok-i{display:inline-block;font:900 12px Inter,sans-serif;letter-spacing:2.5px;color:#1a1405;background:#fcd34d;padding:6px 12px;border-radius:30px;margin-bottom:10px}
+.cpp-q b{display:block;font:900 30px/1.15 Inter,sans-serif;color:#fff}
+.cpp-q b em{font-style:normal;color:#fde68a}
+.cpp-q p{color:#b6c2d1;font-size:14.5px;margin-top:6px}
+.cpp-q .el{display:block;font-size:26px;margin-top:6px;animation:cppBob 1.2s ease-in-out infinite}
+@keyframes cppBob{50%{transform:translateY(6px)}}
 .cpp-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .cpp-opt{cursor:pointer;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff;border-radius:16px;padding:18px 10px;font:900 26px Inter,sans-serif;transition:transform .18s,border-color .18s,box-shadow .18s}
 .cpp-opt:hover{transform:translateY(-4px) scale(1.02);border-color:#fcd34d;box-shadow:0 14px 34px rgba(252,211,77,.18)}
@@ -744,6 +749,22 @@ body:not(.locked) #bvFab{display:inline-flex}
 .cpp-tick span em{font-style:normal;font-size:10.5px;padding:2px 6px;border-radius:5px;margin:0 6px;color:#fff}
 .cpp-tick span em.b{background:#16a34a}.cpp-tick span em.s{background:#dc2626}
 .cpp-tick span b{color:#4ade80}
+/* MT5 galeri */
+.cpp-gal{position:relative;display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;margin-top:12px;scroll-snap-type:x mandatory}
+.cpp-gal figure{flex:0 0 300px;margin:0;scroll-snap-align:start;cursor:zoom-in;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#fff;position:relative;transition:transform .2s,border-color .2s}
+.cpp-gal figure:hover{transform:translateY(-3px);border-color:#4ade80}
+.cpp-gal figure.ilk{flex-basis:360px;border:2px solid #22c55e}
+.cpp-gal img{display:block;width:100%;height:190px;object-fit:cover;object-position:top left}
+.cpp-gal figure.ilk img{object-position:bottom left}
+.cpp-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font:800 12px Inter,sans-serif;color:#fff;background:linear-gradient(0deg,rgba(4,8,15,.92),rgba(4,8,15,0))}
+.cpp-gal figure.ilk figcaption{background:linear-gradient(0deg,rgba(22,101,52,.95),rgba(22,101,52,0))}
+/* giriş sorusu (açılış ekranı) */
+.cppm-opts{display:grid;gap:10px;margin-top:16px}
+.cppm-opts .cpp-opt{font-size:24px;padding:14px}
+.cppm-skip{margin-top:12px;background:none;border:0;color:#90a0b4;font:700 13px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+.cpph-o{display:flex;gap:8px;flex-wrap:wrap}
+.cpph-o button{cursor:pointer;border:1px solid rgba(252,211,77,.55);background:rgba(252,211,77,.10);color:#fff;font:900 16px Inter,sans-serif;padding:10px 14px;border-radius:12px;transition:transform .15s,background .15s}
+.cpph-o button:hover{transform:translateY(-2px);background:rgba(252,211,77,.25)}
 /* yıldız işlemler */
 .cpp-h{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:26px}
 .cpp-h h3{font:900 22px Inter,sans-serif;color:#fff}
@@ -792,7 +813,7 @@ body:not(.locked) #bvFab{display:inline-flex}
 .cpph .n{font:900 38px Inter,sans-serif;color:#4ade80;letter-spacing:-1px}
 .cpph .n.gizli{filter:blur(9px);user-select:none}
 .cpph .go{font:900 14px Inter,sans-serif;color:#1a1405;background:#fcd34d;padding:11px 16px;border-radius:12px}
-@media (max-width:860px){.cpp-in{padding:22px 16px}.cpp h2{font-size:32px}.cpp-opts{grid-template-columns:1fr}.cpp-big{letter-spacing:-1.5px}.cpp-wf{grid-template-columns:1fr 1fr}.cpp-cards{grid-template-columns:1fr}.cpp-sef{grid-template-columns:1fr}.cpp-tick{margin:22px -16px 0}.cpp-go{width:100%;text-align:center}}
+@media (max-width:860px){.cpp-in{padding:22px 16px}.cpp h2{font-size:32px}.cpp-opts{grid-template-columns:1fr}.cpp-big{letter-spacing:-1.5px}.cpp-wf{grid-template-columns:1fr 1fr}.cpp-cards{grid-template-columns:1fr}.cpp-sef{grid-template-columns:1fr}.cpp-tick{margin:22px -16px 0}.cpp-q b{font-size:22px}.cpp-gal figure,.cpp-gal figure.ilk{flex-basis:260px}.cpph-o{width:100%}.cpph-o button{flex:1}.cpp-go{width:100%;text-align:center}}
 @media (prefers-reduced-motion:reduce){.cpp,.cpp h2 em,.cpp-tick div,.cpp-cta:after{animation:none}.cpp-c{opacity:1;transform:none}}
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
@@ -1650,6 +1671,9 @@ const CONFIG = {
       ["TESLA","SELL",1506],["SP500","BUY",1148.40],["BRENT","SELL",1094],["GBPCHF","BUY",1073.83],["XAGUSD","BUY",1059.25],["AUDCAD","BUY",904.79],
       ["EURCAD","BUY",820.18],["CHFJPY","SELL",807.42],["GBPAUD","BUY",771.91],["USDJPY","BUY",763.84],["EURCHF","SELL",720.98],["XAUUSD","BUY",540.50],
       ["UK100","SELL",476.38],["AUDNZD","SELL",472.35],["DAX","SELL",466.37],["NZDCAD","SELL",467.55],["EURUSD","BUY",469.76],["CHFJPY","SELL",460.28] ],
+    // Gerçek MT5 ekran görüntüleri (hesap adı/numarası kırpıldı). İlki haftanın özet satırı.
+    ekranlar: ["copy/mt5-1112-1.jpg","copy/mt5-1112-2.jpg","copy/mt5-1112-3.jpg","copy/mt5-1112-4.jpg",
+               "copy/mt5-1112-5.jpg","copy/mt5-1112-6.jpg","copy/mt5-1112-7.jpg","copy/mt5-1112-8.jpg"],
     zarar: [ ["XAUUSD", "SELL", -15291.00], ["DAX", "SELL", -13004.92], ["XAUUSD", "SELL", -11877.00] ],
     alt: "Geçmiş performans gelecekteki sonuçların garantisi değildir. Rakamlar Premium Copy ana hesabının 07–11 Aralık 2026 MT5 işlem geçmişinden alınmıştır; hesapta robot işlemleri ve VIP uzman işlemleri birlikte bulunur. Takipçi hesaplarda işlemler hesap büyüklüğüne orantılı açılır; sonuçlar spread, komisyon ve hesap büyüklüğüne göre farklılık gösterebilir. Kaldıraçlı işlemler yüksek risk içerir."
   },
@@ -2437,10 +2461,28 @@ function cppKonfeti(kutu){ if (!kutu || matchMedia("(prefers-reduced-motion: red
 function cppSec(i){
   const C = CONFIG.copyPerf, kutu = $("#cpPerf .cpp"); if (!kutu) return;
   const v = C.secenekler[i], dogru = Math.abs(v - C.net) === Math.min(...C.secenekler.map(x => Math.abs(x - C.net)));
-  kutu.querySelectorAll(".cpp-opt").forEach((b, j) => b.classList.add(j === i ? (dogru ? "ok" : "no") : "no"));
   try{ localStorage.setItem(CPPKEY, dogru ? "dogru" : "yanlis"); }catch(_){}
-  setTimeout(() => cppAc(kutu, dogru ? "🎯 Bildiniz! Premium Copy geçen hafta tam olarak:" : "😮 Tahmininizden de fazla! Premium Copy geçen hafta:", true), 450);
+  const m = $("#cppm"); if (m) m.classList.remove("on");
+  const ac = () => { kutu.querySelectorAll(".cpp-opt").forEach((b, j) => b.classList.add(j === i ? (dogru ? "ok" : "no") : "no"));
+    setTimeout(() => cppAc(kutu, dogru ? "🎯 Bildiniz! Premium Copy geçen hafta tam olarak:" : "😮 Tahmininizden de fazla! Premium Copy geçen hafta:", true), 450); };
+  if (!$("#s-copy") || !$("#s-copy").classList.contains("on")){ cppGit(); setTimeout(ac, 700); } else ac();
+  const h = $("#cppHome"); if (h){ h.dataset.h = ""; renderCopyPerf(); }
 }
+function cppZoom(im){ const z = $("#anZoom"); if (!z) return window.open(im.src, "_blank"); $("#anZoom img").src = im.src; z.classList.add("on"); }
+function cppAcilis(){
+  const C = CONFIG.copyPerf || {}; if (!C.aktif || cppCevap()) return false;
+  try{ if (sessionStorage.getItem("joy_cpp_sonra")) return false; }catch(_){}
+  let m = $("#cppm"); if (!m){ m = document.createElement("div"); m.id = "cppm"; m.className = "u3m"; document.body.appendChild(m); }
+  m.innerHTML = `<div class="u3m-box" style="background:linear-gradient(120deg,#fcd34d,#22c55e,#38bdf8,#fcd34d);background-size:300% 100%"><button class="u3m-x" onclick="cppSonra()">×</button><div class="u3m-in" style="text-align:center">
+    <span class="cpp-tag" style="margin-bottom:14px"><i></i>${esc(C.paket)} · SON HAFTA</span>
+    <h3 style="font-size:28px;line-height:1.2">Premium Copy hesabı<br>geçen hafta ne kazandırdı?</h3>
+    <span class="u3m-k" style="color:#fde68a">TAHMİN EDİN · GERÇEK MT5 SONUCUNU GÖRÜN</span>
+    <div class="cppm-opts">${C.secenekler.map((v,i) => `<button class="cpp-opt" onclick="cppSec(${i})">+${cppN(v)} $</button>`).join("")}</div>
+    <button class="cppm-skip" onclick="cppSonra()">Şimdi değil</button></div></div>`;
+  m.classList.add("on"); m.onclick = e => { if (e.target === m) cppSonra(); };
+  return true;
+}
+function cppSonra(){ const m = $("#cppm"); if (m) m.classList.remove("on"); try{ sessionStorage.setItem("joy_cpp_sonra", "1"); }catch(_){} }
 function cppAc(kutu, mesaj, konfeti){
   const C = CONFIG.copyPerf; kutu.classList.add("acik");
   const m = kutu.querySelector(".cpp-msg"); if (m) m.textContent = mesaj;
@@ -2460,7 +2502,7 @@ function renderCopyPerf(){
       <div class="cpp-top"><span class="cpp-tag"><i></i>${esc(C.paket)} · SON HAFTA</span><span class="cpp-per">${esc(C.donem)}</span></div>
       <h2>Bir haftada, <em>tek bir copy hesabı.</em></h2>
       <p class="cpp-sub">Hiçbir işleme dokunmadan, robotlar ve VIP masamız sizin yerinize çalışsaydı ne olurdu? Önce siz tahmin edin.</p>
-      <div class="cpp-q"><b>🤔 Premium Copy hesabı geçen hafta ne kazandırdı?</b><p>Bir şık seçin, gerçek MT5 sonucunu görün.</p>
+      <div class="cpp-q"><span class="ok-i">🤔 TAHMİN OYUNU</span><b>Premium Copy hesabı geçen hafta<br><em>ne kazandırdı?</em></b><p>Aşağıdaki şıklardan birini seçin, gerçek MT5 sonucunu görün.</p><span class="el">👇</span>
         <div class="cpp-opts">${C.secenekler.map((v,i) => `<button class="cpp-opt" onclick="cppSec(${i})">+${cppN(v)} $<small>${["TEMKİNLİ","İYİMSER","CESUR"][i]||""}</small></button>`).join("")}</div></div>
       <div class="cpp-res"><div class="cpp-msg"></div><div class="cpp-big">+0 $</div><div class="cpp-big-l">NET KÂR · KOMİSYON VE SWAP DÜŞÜLMÜŞ</div>
         <div class="cpp-wf">
@@ -2472,6 +2514,8 @@ function renderCopyPerf(){
       <div class="cpp-tick"><div>${akis}${akis}</div></div>
       <div class="cpp-h"><h3>⭐ Haftanın yıldız işlemleri</h3><p>Tek bir haftada, tek bir hesapta — gerçek MT5 kayıtları</p></div>
       <div class="cpp-cards">${kart}</div>
+      ${(C.ekranlar||[]).length ? `<div class="cpp-h"><h3>📸 Gerçek MT5 kayıtları</h3><p>Hesabın MT5 geçmişinden ekran görüntüleri · büyütmek için tıklayın</p></div>
+      <div class="cpp-gal">${C.ekranlar.map((u,i) => `<figure class="${i ? "" : "ilk"}" onclick="cppZoom(this.querySelector('img'))"><img src="${esc(u)}" loading="lazy" alt="MT5 işlem geçmişi ${i+1}" onerror="this.closest('figure').remove()"><figcaption>${i ? "İşlem geçmişi · sayfa " + i : "✅ Haftanın MT5 özeti · Kâr +" + cppN(C.net,2) + " $"}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="cpp-sef">
         <div><h4>🔍 Saklamıyoruz: her işlem kazanmaz</h4><p>Haftanın en büyük üç zararı aşağıda. Disiplinli risk yönetimiyle hafta yine <b style="color:#4ade80">+${cppN(C.net)} $</b> net kapandı.</p>${zarar}</div>
         <div><h4>🤖 Bu hesapta kim çalışıyor?</h4><p>Premium Copy ana hesabında robot işlemleri ve VIP uzman masasının işlemleri birlikte açılır; hepsi sizin hesabınıza, hesap büyüklüğünüze orantılı kopyalanır.</p>
@@ -2481,8 +2525,11 @@ function renderCopyPerf(){
       <p class="cpp-alt">${esc(C.alt)}</p>
     </div></div>`;
     const bildi = cppCevap();
-    home = `<div class="cpph" onclick="cppGit()"><div class="ic">📊</div><div><small>${esc(C.paket)} · SON HAFTA · ${esc(C.donem)}</small><strong>Copy hesabı geçen hafta ne kazandırdı?</strong><p>${bildi ? "Sonuç:" : "Tahmin edin, gerçek MT5 sonucunu görün."}</p></div>
-      <span class="n ${bildi ? "" : "gizli"}">+${cppN(C.net)} $</span><span class="go">${bildi ? "Detayları gör →" : "Tahmin et →"}</span></div>`;
+    home = bildi
+      ? `<div class="cpph" onclick="cppGit()"><div class="ic">📊</div><div><small>${esc(C.paket)} · SON HAFTA · ${esc(C.donem)}</small><strong>Copy hesabı geçen hafta net kazandırdı</strong><p>Gerçek MT5 kayıtlarıyla — yıldız işlemler ve ekran görüntüleri</p></div>
+        <span class="n">+${cppN(C.net)} $</span><span class="go">Detayları gör →</span></div>`
+      : `<div class="cpph" style="cursor:default"><div class="ic">🤔</div><div><small>${esc(C.paket)} · SON HAFTA · ${esc(C.donem)}</small><strong>Copy hesabı geçen hafta ne kazandırdı?</strong><p>Bir şık seçin, gerçek MT5 sonucunu görün 👉</p></div>
+        <div class="cpph-o">${C.secenekler.map((v,i) => `<button onclick="event.stopPropagation();cppSec(${i})">+${cppN(v)} $</button>`).join("")}</div></div>`;
   }
   [["#cpPerf",html],["#cppHome",home]].forEach(([id,h]) => { const el = $(id); if (el && el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h;
     if (id === "#cpPerf" && h) cppIzle(el); } });
@@ -2858,7 +2905,7 @@ function boot(){
   tvWidget("ticker","ticker-tape",{symbols:CONFIG.semboller.map(s=>({proName:s.tv,title:s.ad})),showSymbolLogo:true,displayMode:"adaptive"});
   greet(); tickClock(); setInterval(tickClock, 30000);
   initSigs(); loadSigs(); setInterval(loadSigs, 60000);
-  renderUclu(); renderLansman(); renderProjeKar(); renderCopyPerf(); setTimeout(() => { if (!$("#yatModal").classList.contains("on")) { u3Acilis(); plAcilis(); pkAcilis(); } }, 2600);   // Mükemmel 3'lü Gün açılış ekranı (günde 1 kez)
+  renderUclu(); renderLansman(); renderProjeKar(); renderCopyPerf(); setTimeout(() => { if (!$("#yatModal").classList.contains("on")) { u3Acilis(); plAcilis(); if (!cppAcilis()) pkAcilis(); } }, 2600);   // Mükemmel 3'lü Gün açılış ekranı (günde 1 kez)
   $("#anZoom").onclick = () => $("#anZoom").classList.remove("on");
   loadAnaliz(); setInterval(loadAnaliz, 300000);
   setInterval(() => { const st = ANS.map(anArch).join(); if (st !== renderAnaliz.st){ renderAnaliz.st = st; renderAnaliz.sel = false; renderAnaliz(); } }, 60000);
