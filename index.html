@@ -698,6 +698,102 @@ body:not(.locked) #bvFab{display:inline-flex}
 .g2-bag-l b{display:block;font:900 20px/1.2 Inter,sans-serif;color:#4ade80}
 .g2-bag-l div+div b{color:#f87171}
 @media (max-width:860px){.g2-adim{grid-template-columns:1fr}.g2-bag-l{width:100%}.g2-bag-l div{flex:1}}
+/* ===== SON HAFTA COPY PERFORMANSI (CONFIG.copyPerf) ===== */
+.cpp{position:relative;margin:0 0 22px;border-radius:28px;padding:2px;background:linear-gradient(120deg,#fcd34d,#22c55e,#38bdf8,#a78bfa,#fcd34d);background-size:300% 100%;animation:hotflow 6s linear infinite;box-shadow:0 30px 80px rgba(34,197,94,.18)}
+.cpp-in{position:relative;overflow:hidden;border-radius:26px;padding:30px 30px 24px;background:radial-gradient(800px 380px at 110% -10%,rgba(34,197,94,.22),transparent 65%),radial-gradient(700px 340px at -10% 0%,rgba(252,211,77,.14),transparent 65%),linear-gradient(165deg,#0a1426,#04080f 80%)}
+.cpp-in:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none}
+.cpp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.cpp-tag{display:inline-flex;align-items:center;gap:8px;font:900 12px Inter,sans-serif;letter-spacing:2.5px;color:#1a1405;background:linear-gradient(90deg,#fde68a,#fcd34d);padding:7px 14px;border-radius:30px}
+.cpp-tag i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.7);animation:cppPing 1.6s infinite}
+@keyframes cppPing{70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.cpp-per{font:800 12.5px Inter,sans-serif;color:#93c5fd;letter-spacing:1px}
+.cpp h2{position:relative;font:900 44px/1.05 Inter,sans-serif;letter-spacing:-1px;color:#fff;margin:16px 0 6px}
+.cpp h2 em{font-style:normal;background:linear-gradient(90deg,#fde68a,#4ade80,#38bdf8,#fde68a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kutsh 4s linear infinite}
+.cpp-sub{position:relative;color:#b6c2d1;font-size:15px;max-width:760px}
+/* tahmin oyunu */
+.cpp-q{position:relative;margin-top:22px;border-radius:20px;padding:20px;background:rgba(255,255,255,.04);border:1px dashed rgba(252,211,77,.45)}
+.cpp-q b{display:block;font:900 19px Inter,sans-serif;color:#fde68a}
+.cpp-q p{color:#b6c2d1;font-size:13.5px;margin-top:4px}
+.cpp-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.cpp-opt{cursor:pointer;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff;border-radius:16px;padding:18px 10px;font:900 26px Inter,sans-serif;transition:transform .18s,border-color .18s,box-shadow .18s}
+.cpp-opt:hover{transform:translateY(-4px) scale(1.02);border-color:#fcd34d;box-shadow:0 14px 34px rgba(252,211,77,.18)}
+.cpp-opt small{display:block;font:700 11px Inter,sans-serif;letter-spacing:1.5px;color:#90a0b4;margin-top:4px}
+.cpp-opt.ok{border-color:#22c55e;background:linear-gradient(160deg,rgba(34,197,94,.35),rgba(34,197,94,.08))}
+.cpp-opt.no{opacity:.45}
+/* büyük sonuç */
+.cpp-res{display:none;position:relative;margin-top:22px;text-align:center}
+.cpp.acik .cpp-res{display:block;animation:cppUp .7s cubic-bezier(.2,.9,.3,1.2)}
+.cpp.acik .cpp-q{display:none}
+@keyframes cppUp{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.cpp-msg{font:800 15px Inter,sans-serif;color:#86efac;min-height:20px}
+.cpp-big{font:900 clamp(40px,11vw,92px)/1 Inter,sans-serif;white-space:nowrap;letter-spacing:-3px;margin:10px 0 4px;background:linear-gradient(180deg,#bbf7d0,#22c55e 70%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(34,197,94,.35));font-variant-numeric:tabular-nums}
+.cpp-big-l{font:800 12px Inter,sans-serif;letter-spacing:3px;color:#90a0b4}
+.cpp-wf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px auto 0;max-width:820px;text-align:left}
+.cpp-wf div{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.cpp-wf span{display:block;font:800 10.5px Inter,sans-serif;letter-spacing:1.6px;color:#90a0b4}
+.cpp-wf b{display:block;font:900 20px Inter,sans-serif;color:#fff;margin-top:3px}
+.cpp-wf i{display:block;height:5px;border-radius:9px;margin-top:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.cpp-wf i:after{content:"";display:block;height:100%;width:0;border-radius:9px;background:var(--c,#22c55e);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.cpp.acik .cpp-wf i:after{width:var(--w)}
+/* akış bandı */
+.cpp-tick{position:relative;margin:24px -30px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cpp-tick div{display:flex;gap:10px;width:max-content;padding:10px 0;animation:cppMarq 55s linear infinite}
+.cpp-tick:hover div{animation-play-state:paused}
+@keyframes cppMarq{to{transform:translateX(-50%)}}
+.cpp-tick span{white-space:nowrap;font:800 13px Inter,sans-serif;color:#e2e8f0;padding:6px 12px;border-radius:10px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.25)}
+.cpp-tick span em{font-style:normal;font-size:10.5px;padding:2px 6px;border-radius:5px;margin:0 6px;color:#fff}
+.cpp-tick span em.b{background:#16a34a}.cpp-tick span em.s{background:#dc2626}
+.cpp-tick span b{color:#4ade80}
+/* yıldız işlemler */
+.cpp-h{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cpp-h h3{font:900 22px Inter,sans-serif;color:#fff}
+.cpp-h p{color:#90a0b4;font-size:13px}
+.cpp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;perspective:900px}
+.cpp-c{position:relative;border-radius:18px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);opacity:0;transform:rotateX(-35deg) translateY(30px);transform-origin:top;transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.3,1.15),border-color .2s}
+.cpp.gor .cpp-c{opacity:1;transform:none}
+.cpp-c:hover{border-color:rgba(74,222,128,.6)}
+.cpp-c .rk{position:absolute;top:12px;right:14px;font:900 30px Inter,sans-serif;color:rgba(255,255,255,.07)}
+.cpp-c small{font:800 11px Inter,sans-serif;letter-spacing:1.5px;color:#90a0b4}
+.cpp-c h4{font:900 17px Inter,sans-serif;color:#fff;margin:4px 0 6px}
+.cpp-c h4 em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;color:#fff}
+.cpp-c h4 em.b{background:#16a34a}.cpp-c h4 em.s{background:#dc2626}
+.cpp-c .k{font:900 30px Inter,sans-serif;color:#4ade80;letter-spacing:-.5px}
+.cpp-c .d{font-size:12px;color:#b6c2d1;margin-top:4px}
+/* şeffaflık */
+.cpp-sef{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:22px}
+.cpp-sef>div{border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.cpp-sef h4{font:900 15px Inter,sans-serif;color:#fff}
+.cpp-sef p{font-size:13px;color:#b6c2d1;margin-top:5px}
+.cpp-z{display:flex;justify-content:space-between;font:800 13.5px Inter,sans-serif;color:#e2e8f0;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.cpp-z b{color:#f87171}
+.cpp-mix{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cpp-mix span{font:800 12px Inter,sans-serif;padding:6px 10px;border-radius:10px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#bae6fd}
+/* CTA */
+.cpp-cta{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;border-radius:22px;padding:20px 22px;background:linear-gradient(120deg,#d4a73a,#fde68a 55%,#f2cf73);color:#1a1405;overflow:hidden}
+.cpp-cta:after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:cppShine 3.5s ease-in-out infinite}
+@keyframes cppShine{0%,60%{left:-40%}100%{left:130%}}
+.cpp-cta .ic{font-size:42px;flex:none;min-width:0}
+.cpp-cta div{flex:1;min-width:230px}
+.cpp-cta strong{display:block;font:900 26px/1.1 Inter,sans-serif}
+.cpp-cta p{font-weight:700;font-size:14px;margin-top:3px}
+.cpp-go{position:relative;z-index:1;border:0;cursor:pointer;font:900 17px Inter,sans-serif;padding:15px 24px;border-radius:14px;text-decoration:none;color:#fff;background:#0b1f3a;box-shadow:0 10px 26px rgba(11,31,58,.35)}
+.cpp-alt{position:relative;font-size:11px;color:#6b7a8f;margin-top:14px}
+/* konfeti */
+.cpp-kf{position:absolute;top:30%;left:50%;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:5;animation:cppKf 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cppKf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* ana sayfa kartı */
+.cpph{position:relative;overflow:hidden;cursor:pointer;margin-bottom:18px;border-radius:22px;padding:20px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:radial-gradient(500px 200px at 100% 0%,rgba(34,197,94,.25),transparent 70%),linear-gradient(160deg,#0b1628,#050b16);border:1px solid rgba(74,222,128,.45);transition:transform .2s}
+.cpph:hover{transform:translateY(-3px)}
+.cpph .ic{font-size:40px;flex:none;min-width:0}
+.cpph div{flex:1;min-width:220px}
+.cpph small{font:900 11px Inter,sans-serif;letter-spacing:2px;color:#fde68a}
+.cpph strong{display:block;font:900 22px Inter,sans-serif;color:#fff;margin-top:3px}
+.cpph p{font-size:13px;color:#b6c2d1}
+.cpph .n{font:900 38px Inter,sans-serif;color:#4ade80;letter-spacing:-1px}
+.cpph .n.gizli{filter:blur(9px);user-select:none}
+.cpph .go{font:900 14px Inter,sans-serif;color:#1a1405;background:#fcd34d;padding:11px 16px;border-radius:12px}
+@media (max-width:860px){.cpp-in{padding:22px 16px}.cpp h2{font-size:32px}.cpp-opts{grid-template-columns:1fr}.cpp-big{letter-spacing:-1.5px}.cpp-wf{grid-template-columns:1fr 1fr}.cpp-cards{grid-template-columns:1fr}.cpp-sef{grid-template-columns:1fr}.cpp-tick{margin:22px -16px 0}.cpp-go{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.cpp,.cpp h2 em,.cpp-tick div,.cpp-cta:after{animation:none}.cpp-c{opacity:1;transform:none}}
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
    kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
@@ -950,6 +1046,7 @@ body:not(.locked) #bvFab{display:inline-flex}
       <div class="mcard" id="memberCard" style="display:none"></div>
       <!-- VIP PROJE LANSMANI (kapatmak için CONFIG.lansman.aktif = false) -->
       <div id="pkHome"></div>
+      <div id="cppHome"></div>
       <div id="plHome"></div>
       <!-- MÜKEMMEL 3'LÜ GÜN (kapatmak için CONFIG.ucluGun.aktif = false) -->
       <div id="u3Home"></div>
@@ -1122,6 +1219,7 @@ body:not(.locked) #bvFab{display:inline-flex}
         <div class="cpx-why"><b>Neden ücretsiz?</b> Kurumumuz copy trade için ücret almaz; geliri, işlemlerin standart maliyetinden (spread / komisyon) gelir ve her işlemde MT5 geçmişinizde görünür. <b>Hesabınızın uzun süre sağlıklı kalması bizim de çıkarımızdır.</b></div>
       </div>
 
+      <div id="cpPerf"></div>
       <div class="cpx-h"><h3>Hangi seviyedesiniz?</h3><p>Yatırım tutarınızı yazın; açılan robotları ve bir üst seviyeye ne kaldığını görün.</p></div>
       <div class="cpx-calc" id="cpxCalc">
         <div><label>YATIRIM TUTARI (USD)</label><input type="number" id="cpxAmt" value="25000" min="0" step="500"><input type="range" id="cpxRng" min="0" max="150000" step="500" value="25000">
@@ -1529,6 +1627,31 @@ const CONFIG = {
     uzman: "Kd. Uzm. Kemal Kahyaoğlu",
     uzmanKisa: "KK",
     alt: "Hedefler proje senaryosudur, kazanç garantisi değildir. Geçmiş sonuçlar gelecekteki sonuçların garantisi değildir. Kaldıraçlı işlemler yüksek risk içerir; 50x kaldıraçta yaklaşık %2'lik ters hareket kullanılan teminatın tamamını eritebilir. Stop seviyesi ve hacim kişisel uzmanla teyit edilmelidir."
+  },
+  // SON HAFTA COPY PERFORMANSI — Copy Trade menüsünün üstünde + ana sayfada kart (kapatmak için aktif: false)
+  // Rakamlar MT5 "Geçmiş" özetinden (07.12–11.12.2026). Hesap numarası/isim gösterilmez.
+  copyPerf: {
+    aktif: true,
+    paket: "PREMIUM COPY",
+    donem: "07 – 11 Aralık 2026",
+    net: 72504.63, brut: 75746.30, komisyon: -2853.60, swap: -388.07,
+    secenekler: [12000, 38000, 72500],           // tahmin oyunu şıkları ($)
+    yildiz: [   // [sembol, yön, lot, giriş, çıkış, kâr, tarih]
+      ["IBEX 35", "BUY", "2 × 12,5", "20.278,5", "20.377,5", 26883.94, "09.12"],
+      ["NG.J Doğalgaz", "BUY", "30", "4,656", "4,727", 21300.00, "09.12"],
+      ["NG.J Doğalgaz", "BUY", "10", "4,472", "4,581", 10900.00, "08.12"],
+      ["XAUUSD Altın", "SELL", "5", "3.782,45", "3.763,06", 9695.00, "09.12"],
+      ["NG.J Doğalgaz", "SELL", "7", "4,983", "4,859", 8680.00, "10.12"],
+      ["XAUUSD Altın", "BUY", "3", "3.762,44", "3.790,71", 8481.00, "09.12"]
+    ],
+    akis: [ ["NG.J","BUY",21300],["IBEX","BUY",13441.97],["IBEX","BUY",13441.97],["NG.J","BUY",10900],["XAUUSD","SELL",9695],["NG.J","SELL",8680],
+      ["XAUUSD","BUY",8481],["IBEX","BUY",7472.76],["IBEX","BUY",6079.75],["XAUUSD","BUY",5293.40],["NG.J","SELL",3690],["IBEX","BUY",3636.79],
+      ["MICROSOFT","SELL",3576],["XAUUSD","BUY",2970],["IBEX","BUY",2833.47],["NG.J","SELL",2184.40],["SP500","SELL",2171.40],["NASDAQ","BUY",1844],
+      ["TESLA","SELL",1506],["SP500","BUY",1148.40],["BRENT","SELL",1094],["GBPCHF","BUY",1073.83],["XAGUSD","BUY",1059.25],["AUDCAD","BUY",904.79],
+      ["EURCAD","BUY",820.18],["CHFJPY","SELL",807.42],["GBPAUD","BUY",771.91],["USDJPY","BUY",763.84],["EURCHF","SELL",720.98],["XAUUSD","BUY",540.50],
+      ["UK100","SELL",476.38],["AUDNZD","SELL",472.35],["DAX","SELL",466.37],["NZDCAD","SELL",467.55],["EURUSD","BUY",469.76],["CHFJPY","SELL",460.28] ],
+    zarar: [ ["XAUUSD", "SELL", -15291.00], ["DAX", "SELL", -13004.92], ["XAUUSD", "SELL", -11877.00] ],
+    alt: "Geçmiş performans gelecekteki sonuçların garantisi değildir. Rakamlar Premium Copy ana hesabının 07–11 Aralık 2026 MT5 işlem geçmişinden alınmıştır; hesapta robot işlemleri ve VIP uzman işlemleri birlikte bulunur. Takipçi hesaplarda işlemler hesap büyüklüğüne orantılı açılır; sonuçlar spread, komisyon ve hesap büyüklüğüne göre farklılık gösterebilir. Kaldıraçlı işlemler yüksek risk içerir."
   },
   lansman: {
     aktif: true,
@@ -2292,6 +2415,86 @@ function g2Acilis(){
   </div></div>`;
   m.classList.add("on"); m.onclick = e => { if (e.target === m) pkKapat(); };
 }
+/* ===== SON HAFTA COPY PERFORMANSI (CONFIG.copyPerf) ===== */
+const CPPKEY = "joy_cpp_cevap_1112";
+const cppN = (v, d=0) => Number(v).toLocaleString("tr-TR", {minimumFractionDigits:d, maximumFractionDigits:d});
+function cppCevap(){ try{ return localStorage.getItem(CPPKEY); }catch(_){ return null; } }
+function cppMsg(){ const C = CONFIG.copyPerf;
+  return `Merhaba, ${CONFIG.marka} ${C.paket} paketini incelemek istiyorum 🚀\nSon hafta +${cppN(C.net)} $ performansını gördüm.\n• Planladığım yatırım tutarı: \n• Hesabıma nasıl bağlanır?`; }
+function cppBtn(){ return adayView() ? `<button class="cpp-go" onclick="openHesap('VIP hesap')">Premium'a geç →</button>`
+  : `<a class="cpp-go" target="_blank" rel="noopener" href="${waLink(cppMsg())}">Premium'a geç →</a>`; }
+function cppGit(){ show("copy"); setTimeout(()=>{ const e = $("#cpPerf"); if (e) e.scrollIntoView({behavior:"smooth", block:"start"}); }, 80); }
+function cppSay(el, hedef, sure){ if (!el) return; const t0 = performance.now();
+  const f = t => { const p = Math.min(1, (t - t0) / sure), e = 1 - Math.pow(1 - p, 4);
+    el.textContent = "+" + cppN(hedef * e, p < 1 ? 0 : 2) + " $"; if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f); }
+function cppKonfeti(kutu){ if (!kutu || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const renk = ["#fcd34d","#22c55e","#38bdf8","#f472b6","#a78bfa","#fff"];
+  for (let i = 0; i < 90; i++){ const d = document.createElement("i"); d.className = "cpp-kf";
+    const a = Math.random() * Math.PI * 2, r = 160 + Math.random() * 380;
+    d.style.cssText = `background:${renk[i % renk.length]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r * .7 + 160}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * .25}s`;
+    kutu.appendChild(d); setTimeout(() => d.remove(), 2200); } }
+function cppSec(i){
+  const C = CONFIG.copyPerf, kutu = $("#cpPerf .cpp"); if (!kutu) return;
+  const v = C.secenekler[i], dogru = Math.abs(v - C.net) === Math.min(...C.secenekler.map(x => Math.abs(x - C.net)));
+  kutu.querySelectorAll(".cpp-opt").forEach((b, j) => b.classList.add(j === i ? (dogru ? "ok" : "no") : "no"));
+  try{ localStorage.setItem(CPPKEY, dogru ? "dogru" : "yanlis"); }catch(_){}
+  setTimeout(() => cppAc(kutu, dogru ? "🎯 Bildiniz! Premium Copy geçen hafta tam olarak:" : "😮 Tahmininizden de fazla! Premium Copy geçen hafta:", true), 450);
+}
+function cppAc(kutu, mesaj, konfeti){
+  const C = CONFIG.copyPerf; kutu.classList.add("acik");
+  const m = kutu.querySelector(".cpp-msg"); if (m) m.textContent = mesaj;
+  cppSay(kutu.querySelector(".cpp-big"), C.net, 2200);
+  if (konfeti) cppKonfeti(kutu.querySelector(".cpp-in"));
+}
+function renderCopyPerf(){
+  const C = CONFIG.copyPerf || {}, on = !!C.aktif;
+  let html = "", home = "";
+  if (on){
+    const brt = Math.max(C.brut, 1), w = v => Math.max(4, Math.abs(v) / brt * 100).toFixed(1) + "%";
+    const akis = (C.akis||[]).map(([s,y,k]) => `<span>${esc(s)}<em class="${y==="BUY"?"b":"s"}">${y}</em><b>+${cppN(k)} $</b></span>`).join("");
+    const kart = (C.yildiz||[]).map(([s,y,l,g,c,k,t],i) => `<div class="cpp-c" style="transition-delay:${.12*i}s"><span class="rk">#${i+1}</span><small>${esc(t)}.2026 · ${esc(l)} lot</small>
+      <h4>${esc(s)}<em class="${y==="BUY"?"b":"s"}">${y}</em></h4><div class="k">+${cppN(k)} $</div><div class="d">${esc(g)} → ${esc(c)}</div></div>`).join("");
+    const zarar = (C.zarar||[]).map(([s,y,k]) => `<div class="cpp-z"><span>${esc(s)} ${y}</span><b>${cppN(k)} $</b></div>`).join("");
+    html = `<div class="cpp"><div class="cpp-in">
+      <div class="cpp-top"><span class="cpp-tag"><i></i>${esc(C.paket)} · SON HAFTA</span><span class="cpp-per">${esc(C.donem)}</span></div>
+      <h2>Bir haftada, <em>tek bir copy hesabı.</em></h2>
+      <p class="cpp-sub">Hiçbir işleme dokunmadan, robotlar ve VIP masamız sizin yerinize çalışsaydı ne olurdu? Önce siz tahmin edin.</p>
+      <div class="cpp-q"><b>🤔 Premium Copy hesabı geçen hafta ne kazandırdı?</b><p>Bir şık seçin, gerçek MT5 sonucunu görün.</p>
+        <div class="cpp-opts">${C.secenekler.map((v,i) => `<button class="cpp-opt" onclick="cppSec(${i})">+${cppN(v)} $<small>${["TEMKİNLİ","İYİMSER","CESUR"][i]||""}</small></button>`).join("")}</div></div>
+      <div class="cpp-res"><div class="cpp-msg"></div><div class="cpp-big">+0 $</div><div class="cpp-big-l">NET KÂR · KOMİSYON VE SWAP DÜŞÜLMÜŞ</div>
+        <div class="cpp-wf">
+          <div><span>BRÜT KÂR</span><b style="color:#4ade80">+${cppN(C.brut)} $</b><i style="--w:${w(C.brut)};--c:#22c55e"></i></div>
+          <div><span>KOMİSYON</span><b style="color:#fca5a5">${cppN(C.komisyon)} $</b><i style="--w:${w(C.komisyon)};--c:#f87171"></i></div>
+          <div><span>SWAP</span><b style="color:#fca5a5">${cppN(C.swap)} $</b><i style="--w:${w(C.swap)};--c:#f87171"></i></div>
+          <div><span>NET</span><b style="color:#fde68a">+${cppN(C.net)} $</b><i style="--w:${w(C.net)};--c:#fcd34d"></i></div>
+        </div></div>
+      <div class="cpp-tick"><div>${akis}${akis}</div></div>
+      <div class="cpp-h"><h3>⭐ Haftanın yıldız işlemleri</h3><p>Tek bir haftada, tek bir hesapta — gerçek MT5 kayıtları</p></div>
+      <div class="cpp-cards">${kart}</div>
+      <div class="cpp-sef">
+        <div><h4>🔍 Saklamıyoruz: her işlem kazanmaz</h4><p>Haftanın en büyük üç zararı aşağıda. Disiplinli risk yönetimiyle hafta yine <b style="color:#4ade80">+${cppN(C.net)} $</b> net kapandı.</p>${zarar}</div>
+        <div><h4>🤖 Bu hesapta kim çalışıyor?</h4><p>Premium Copy ana hesabında robot işlemleri ve VIP uzman masasının işlemleri birlikte açılır; hepsi sizin hesabınıza, hesap büyüklüğünüze orantılı kopyalanır.</p>
+          <div class="cpp-mix"><span>🤖 Ana robotlar</span><span>🛰 Filo robotları</span><span>👔 VIP uzman işlemleri</span><span>🛡 Günlük koruma</span></div></div>
+      </div>
+      <div class="cpp-cta"><div class="ic">💎</div><div><strong>${esc(C.paket)} · 50.000 $ ve üzeri</strong><p>Bu hesaba bağlanın, sonraki haftanın işlemleri sizin MT5'inizde açılsın. Copy trade ücreti yok.</p></div>${cppBtn()}</div>
+      <p class="cpp-alt">${esc(C.alt)}</p>
+    </div></div>`;
+    const bildi = cppCevap();
+    home = `<div class="cpph" onclick="cppGit()"><div class="ic">📊</div><div><small>${esc(C.paket)} · SON HAFTA · ${esc(C.donem)}</small><strong>Copy hesabı geçen hafta ne kazandırdı?</strong><p>${bildi ? "Sonuç:" : "Tahmin edin, gerçek MT5 sonucunu görün."}</p></div>
+      <span class="n ${bildi ? "" : "gizli"}">+${cppN(C.net)} $</span><span class="go">${bildi ? "Detayları gör →" : "Tahmin et →"}</span></div>`;
+  }
+  [["#cpPerf",html],["#cppHome",home]].forEach(([id,h]) => { const el = $(id); if (el && el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h;
+    if (id === "#cpPerf" && h) cppIzle(el); } });
+}
+function cppIzle(el){
+  const kutu = el.querySelector(".cpp"); if (!kutu) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    kutu.classList.add("gor");
+    if (cppCevap() && !kutu.classList.contains("acik")) cppAc(kutu, "Premium Copy geçen hafta:", false);
+    io.disconnect(); }), {threshold:.15});
+  io.observe(kutu);
+}
 /* ===== VIP PROJE LANSMANI (CONFIG.lansman) ===== */
 const PLKEY = "joy_pl_gor";
 function plOn(){ const L = CONFIG.lansman||{}; if (!L.aktif) return false;
@@ -2583,7 +2786,7 @@ function renderSigs(){
   const act = SIGS.filter(s => ["aktif","bekle","karda"].includes(s.stKey));
   if (sigFirst && SIGS.length){ sigFirst = false; if (!act.length){ sigFilter = "kapali"; document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x.dataset.f==="kapali")); } }
   ["#cdHome","#cdIslem"].forEach(s => { const b=$(s); if (b) b.dataset.done = ""; });
-  renderCountdown(); renderKutlama(); renderBv(); renderCopyTrade(); renderUclu(); renderLansman(); renderProjeKar(); if (!cdTimer) cdTimer = setInterval(() => { renderCountdown(); renderKutlama(); u3Tick(); }, 1000);
+  renderCountdown(); renderKutlama(); renderBv(); renderCopyTrade(); renderUclu(); renderLansman(); renderProjeKar(); renderCopyPerf(); if (!cdTimer) cdTimer = setInterval(() => { renderCountdown(); renderKutlama(); u3Tick(); }, 1000);
   const list = sigFilter==="aktif" ? act : sigFilter==="kapali" ? SIGS.filter(s=>!["aktif","bekle","karda"].includes(s.stKey)) : SIGS;
   $("#sigList").innerHTML = list.length ? list.map(sigCard).join("") :
     `<div class="card empty" style="grid-column:1/-1"><div style="font-size:34px">🎯</div><h3 style="margin:8px 0 4px">${sigFilter==="aktif"?"Şu an aktif işlem önerisi yok":"Henüz kayıt yok"}</h3><div>Yeni öneriler paylaşıldığında burada görünür. Sayfa otomatik yenilenir.</div></div>`;
@@ -2655,7 +2858,7 @@ function boot(){
   tvWidget("ticker","ticker-tape",{symbols:CONFIG.semboller.map(s=>({proName:s.tv,title:s.ad})),showSymbolLogo:true,displayMode:"adaptive"});
   greet(); tickClock(); setInterval(tickClock, 30000);
   initSigs(); loadSigs(); setInterval(loadSigs, 60000);
-  renderUclu(); renderLansman(); renderProjeKar(); setTimeout(() => { if (!$("#yatModal").classList.contains("on")) { u3Acilis(); plAcilis(); pkAcilis(); } }, 2600);   // Mükemmel 3'lü Gün açılış ekranı (günde 1 kez)
+  renderUclu(); renderLansman(); renderProjeKar(); renderCopyPerf(); setTimeout(() => { if (!$("#yatModal").classList.contains("on")) { u3Acilis(); plAcilis(); pkAcilis(); } }, 2600);   // Mükemmel 3'lü Gün açılış ekranı (günde 1 kez)
   $("#anZoom").onclick = () => $("#anZoom").classList.remove("on");
   loadAnaliz(); setInterval(loadAnaliz, 300000);
   setInterval(() => { const st = ANS.map(anArch).join(); if (st !== renderAnaliz.st){ renderAnaliz.st = st; renderAnaliz.sel = false; renderAnaliz(); } }, 60000);
@@ -3012,7 +3215,7 @@ async function adayKodCoz(v){
 }
 function setAdayGoz(on){
   try{ sessionStorage.setItem("joy_adaygoz", on?"1":"0"); }catch(e){}
-  buildNav(); renderSigs(); renderTrial(true); renderYat(); adayUi(); renderCopyTrade(); renderUclu(); renderLansman(); renderProjeKar(); if (loaded.copy) renderCopyCta();
+  buildNav(); renderSigs(); renderTrial(true); renderYat(); adayUi(); renderCopyTrade(); renderUclu(); renderLansman(); renderProjeKar(); renderCopyPerf(); if (loaded.copy) renderCopyCta();
   const cur = (document.querySelector("section.on")||{}).id || "s-home"; applyLocks(cur.replace("s-",""));
   if ($("#smGoz")) { $("#smGoz").textContent = on ? "↩ VIP görünüme dön" : "👁 Aday gözüyle bak"; $("#smGoz").classList.toggle("goz-on", on); }
 }
