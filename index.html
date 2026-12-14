@@ -867,6 +867,35 @@ body:not(.locked) #bvFab{display:inline-flex}
 .d17m .d17-cdg b{font-size:34px}
 .d17m .d17-go{display:block;margin-top:16px;background:#ef4444}
 @media (max-width:860px){.d17-in{padding:22px 16px}.d17 h2{font-size:40px;letter-spacing:-1px}.d17-row,.d17-wg{grid-template-columns:1fr}.d17-cdg b{font-size:34px}.d17-btns{width:100%}}
+/* ===== HABER & TAKVİM (yenilendi) ===== */
+.hk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hk-live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.18em;color:#ff6b6b;border:1px solid rgba(255,90,90,.4);background:rgba(255,90,90,.08);padding:7px 12px;border-radius:99px}
+.hk-live i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:hkp 1.4s infinite}
+@keyframes hkp{0%{box-shadow:0 0 0 0 rgba(255,77,77,.7)}100%{box-shadow:0 0 0 10px rgba(255,77,77,0)}}
+.hk-seans{display:grid;grid-template-columns:repeat(4,1fr) 1.35fr;gap:10px;margin-bottom:14px}
+.hk-s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:.3s}
+.hk-s b{display:block;font-size:13.5px}.hk-s small{color:var(--mut);font-size:11.5px}
+.hk-s em{float:right;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--mut)}
+.hk-s.ac{border-color:rgba(63,191,127,.5);box-shadow:inset 0 0 22px rgba(63,191,127,.12)}
+.hk-s.ac em{background:rgba(63,191,127,.2);color:#4fe39a}
+.hk-clk{background:linear-gradient(135deg,rgba(43,179,214,.16),rgba(18,122,151,.08));border:1px solid rgba(43,179,214,.4);border-radius:12px;padding:10px 14px}
+.hk-clk b{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.hk-clk div{font-size:11.5px;color:var(--mut);margin-top:2px}
+.hk-clk .hot{color:#ffb547;font-weight:700}
+.hk-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.hk-card{padding:16px}
+.hk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hk-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.hk-tabs button{all:unset;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;transition:.2s}
+.hk-tabs button:hover{color:var(--gold2);border-color:var(--gold)}
+.hk-tabs button.on{background:var(--grad);color:#03202b;border-color:transparent}
+.hk-box{height:680px;border-radius:10px;overflow:hidden}
+.hk-leg{margin-top:10px;font-size:12px;color:var(--mut)}.hk-leg i{font-style:normal;color:#ff6b6b}
+.hk-cta{margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,rgba(43,179,214,.16),rgba(255,181,71,.08));border:1px solid rgba(43,179,214,.45);border-radius:14px;padding:18px 20px}
+.hk-cta h4{margin:0 0 4px;font-size:17px}.hk-cta p{margin:0;color:var(--mut);font-size:13px;max-width:640px}
+.hk-cta .bt{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.hk-grid{grid-template-columns:1fr}.hk-seans{grid-template-columns:repeat(2,1fr)}.hk-clk{grid-column:1/-1}.hk-box{height:560px}}
+
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
    kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
@@ -1206,11 +1235,13 @@ body:not(.locked) #bvFab{display:inline-flex}
 
     <!-- ============ HABERLER ============ -->
     <section id="s-news">
-      <div class="sec-head"><h2 class="gold">Dünya Piyasası · Haber & Takvim</h2><div class="muted">Haber akışı ve ekonomik takvim otomatik güncellenir.</div></div>
-      <div class="grid g2">
-        <div class="card"><h3>Canlı Haber Akışı</h3><div id="newsFeed" style="height:620px;margin-top:8px"></div></div>
-        <div class="card"><h3>Ekonomik Takvim</h3><div id="calendar" style="height:620px;margin-top:8px"></div></div>
+      <div class="sec-head hk-head"><div><h2 class="gold">Dünya Piyasası · Canlı Haber & Takvim</h2><div class="muted">Piyasayı hareket ettiren her veri ve haber, anında burada.</div></div><span class="hk-live"><i></i>CANLI</span></div>
+      <div id="hkSeans" class="hk-seans"></div>
+      <div class="hk-grid">
+        <div class="card hk-card"><div class="hk-top"><h3>📰 Canlı Haber Akışı</h3><div class="hk-tabs" id="hkNt"></div></div><div id="newsFeed" class="hk-box"></div></div>
+        <div class="card hk-card"><div class="hk-top"><h3>📅 Ekonomik Takvim</h3><div class="hk-tabs" id="hkCt"></div></div><div id="calendar" class="hk-box"></div><div class="hk-leg"><i>●●●</i> Yüksek etkili veri: altın, endeks ve dolarda sert hareket beklenir. Saatler Türkiye saatine göredir.</div></div>
       </div>
+      <div id="hkCta"></div>
     </section>
 
     <!-- ============ ALGORİTMALAR ============ -->
@@ -2654,6 +2685,41 @@ function d17Acilis(){
   return true;
 }
 function d17Kapat(){ const m = $("#d17m"); if (m) m.classList.remove("on"); try{ sessionStorage.setItem("joy_d17", "1"); }catch(_){} }
+/* ===== HABER & TAKVİM (yenilendi) ===== */
+const HKN = [["Tümü",{feedMode:"all_symbols"}],["Altın",{feedMode:"symbol",symbol:"OANDA:XAUUSD"}],["Forex",{feedMode:"market",market:"forex"}],["ABD Hisse",{feedMode:"market",market:"stock"}],["Endeks",{feedMode:"market",market:"index"}]];
+const HKC = [["Önemli","0,1"],["Sadece yüksek","1"],["Tümü","-1,0,1"]];
+const HKCN = "us,eu,gb,jp,cn,au,ca,de,nz";
+// seans saatleri UTC dakika [ad, başlangıç, bitiş]
+const HKS = [["Sidney",21*60,6*60],["Tokyo",0,9*60],["Londra",8*60,17*60],["New York",13*60,22*60]];
+function hkTabs(id, a, i, f){ const e = $("#"+id); if (e) e.innerHTML = a.map((x,j) => `<button class="${j===i?"on":""}" onclick="${f}(${j})">${x[0]}</button>`).join(""); }
+function hkNews(i){ hkTabs("hkNt", HKN, i, "hkNews"); tvWidget("newsFeed","timeline",Object.assign({displayMode:"regular",width:"100%",height:"100%"}, HKN[i][1])); }
+function hkCal(i){ hkTabs("hkCt", HKC, i, "hkCal"); tvWidget("calendar","events",{width:"100%",height:"100%",importanceFilter:HKC[i][1],countryFilter:HKCN}); }
+function hkTr(m){ m = (m + 180) % 1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); }
+function hkSeans(){
+  const el = $("#hkSeans"); if (!el) return;
+  const d = new Date(), wd = d.getUTCDay(), um = d.getUTCHours()*60 + d.getUTCMinutes();
+  const kapali = wd === 6 || (wd === 0 && um < 21*60) || (wd === 5 && um >= 22*60);
+  const ac = HKS.map(s => !kapali && (s[1] < s[2] ? um >= s[1] && um < s[2] : um >= s[1] || um < s[2]));
+  const tr = d.toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const not = kapali ? "Piyasalar hafta sonu kapalı · Pazar gecesi açılış"
+    : ac[2] && ac[3] ? `<span class="hot">🔥 Londra + New York birlikte açık: günün en hareketli saatleri</span>`
+    : ac[3] ? "New York seansı: ABD verileri ve hisseler" : ac[2] ? "Londra seansı: Avrupa verileri ve altın hareketi" : "Asya seansı: daha sakin piyasa";
+  el.innerHTML = HKS.map((s,i) => `<div class="hk-s${ac[i]?" ac":""}"><em>${ac[i]?"AÇIK":"KAPALI"}</em><b>${s[0]}</b><small>${hkTr(s[1])} – ${hkTr(s[2])} TR</small></div>`).join("")
+    + `<div class="hk-clk"><b>${tr}</b> <small class="muted">TR saati</small><div>${not}</div></div>`;
+}
+function hkCta(){
+  const e = $("#hkCta"); if (!e) return;
+  const aday = typeof adayView === "function" && adayView();
+  const sor = aday ? `<button class="btn pri" onclick="openHesap('VIP hesap')">💬 Uzmanıma bu veriyi sor</button>`
+    : `<a class="btn pri" target="_blank" rel="noopener" href="${waLink("Merhaba, bugünkü ekonomik takvimdeki veriler için işlem planı almak istiyorum.")}">💬 Uzmanıma bu veriyi sor</a>`;
+  const d17 = typeof d17On === "function" && d17On() ? `<button class="btn" onclick="d17Git()">🇺🇸 17 Aralık ABD tahtası →</button>` : "";
+  e.innerHTML = `<div class="hk-cta"><div><h4>Haber çıktı, şimdi ne yapmalı?</h4><p>Yüksek etkili veriler dakikalar içinde sert hareket yaratır. VIP yatırımcılarımız bu hareketleri uzmanıyla birlikte, seviyeleri önceden belirlenmiş işlemlerle değerlendirir.</p></div><div class="bt">${sor}<button class="btn" onclick="show('islem')">🎯 VIP işlemleri gör</button>${d17}</div></div>`;
+}
+function initNews(){
+  hkNews(0); hkCal(0); hkSeans(); hkCta();
+}
+setInterval(() => { if (document.querySelector("#s-news.on")) hkSeans(); }, 1000);
+
 /* ===== VIP PROJE LANSMANI (CONFIG.lansman) ===== */
 const PLKEY = "joy_pl_gor";
 function plOn(){ const L = CONFIG.lansman||{}; if (!L.aktif) return false;
@@ -2980,10 +3046,7 @@ function initSigs(){
 
 const LOADERS = {
   home:initHome, islem:()=>{}, chart:initChart, algo:initAlgo, prod:initProd, copy:initCopy, robot:initRobot, pkg:initPkg, tools:initTools,
-  news:() => {
-    tvWidget("newsFeed","timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%"});
-    tvWidget("calendar","events",{width:"100%",height:"100%",importanceFilter:"0,1",countryFilter:"us,eu,gb,jp,cn,ch,au,ca,tr"});
-  }
+  news:initNews
 };
 
 /* Karşılama — Cloudflare Access ile giriş yapan kullanıcının e-postasını okur */
