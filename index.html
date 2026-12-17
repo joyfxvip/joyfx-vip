@@ -1764,7 +1764,7 @@ const CONFIG = {
     alt: "Geçmiş performans gelecekteki sonuçların garantisi değildir. Rakamlar Premium Copy ana hesabının 07–11 Aralık 2026 MT5 işlem geçmişinden alınmıştır; hesapta robot işlemleri ve VIP uzman işlemleri birlikte bulunur. Takipçi hesaplarda işlemler hesap büyüklüğüne orantılı açılır; sonuçlar spread, komisyon ve hesap büyüklüğüne göre farklılık gösterebilir. Kaldıraçlı işlemler yüksek risk içerir."
   },
   // 17 ARALIK ABD VIP İŞLEM DUYURUSU — ana sayfa + şerit + girişte açılan ekran (kapatmak için aktif: false)
-  d17: { aktif: true, hedef: "2026-12-17T14:30:00Z", bitis: "2026-12-17T21:00:00Z", ipucu: "ABD'nin dev bir şirketi." },
+  d17: { aktif: true, hedef: "2026-12-17T14:30:00Z", bitis: "2026-12-18T21:00:00Z", ipucu: "ABD'nin dev bir şirketi.", hisse: "COLGATE", hisseAlt: "Colgate-Palmolive · NYSE: CL" },
   lansman: {
     aktif: true,
     bitis: "01.12.2026 00:00",              // bu saatten sonra kendiliğinden kalkar (İstanbul)
@@ -2652,10 +2652,10 @@ function renderD17(){
       <div class="d17-top"><span class="d17-tag"><i></i>VIP İŞLEM · 17 ARALIK</span><span class="d17-flag">🇺🇸 ABD BORSASI · YILIN SON BÜYÜK HAREKETİ</span></div>
       <div class="d17-k">2026'NIN FİNALİ · KAÇIRMA</div>
       <h2>YILIN SON VE<br><em>EN BÜYÜK TAHTASI.</em></h2>
-      <p class="d17-sub">17 Aralık'ta VIP masamız <b>ABD'de yılın son büyük işlemine</b> giriyor. Seviyeler açıklandığı dakika pozisyon açılacak — <b>hesabında teminatı hazır olan kazanır.</b></p>
+      <p class="d17-sub">${canli && D.hisse ? `🔴 <b>VIP girişleri başladı!</b> Erişimi olan yatırımcılarımıza hisse, <b>yön ve giriş-çıkış seviyeleri uzmanları üzerinden iletildi.</b> Hissemiz: <b>${esc(D.hisse)}</b>.` : `17 Aralık'ta VIP masamız <b>ABD'de yılın son büyük işlemine</b> giriyor. Seviyeler açıklandığı dakika pozisyon açılacak — <b>hesabında teminatı hazır olan kazanır.</b>`}</p>
       <div class="d17-row">
-        <div class="d17-cd"><small>${canli ? "🔴 İŞLEM BAŞLADI" : "⏳ AÇIKLANMASINA KALAN"}</small>${d17Cd()}<p>${canli ? "Seviyeler uzmanlarımızda — hemen yazın!" : "17 Aralık · ABD açılışı 17:30 (TR)"}</p></div>
-        <div class="d17-gz"><small>🔒 HİSSE ADI GİZLİ</small><div class="d17-q"><span>?</span><span>?</span><span>?</span><span>?</span></div><p>İpucu: <b>${esc(D.ipucu || "")}</b> Gerisi 17 Aralık'ta.</p></div>
+        <div class="d17-cd"><small>${canli ? "🔴 İŞLEM BAŞLADI" : "⏳ AÇIKLANMASINA KALAN"}</small>${canli ? `<div style="font-size:28px;font-weight:800;color:#ef4444;margin:12px 0;letter-spacing:.06em">● CANLI</div>` : d17Cd()}<p>${canli ? "VIP girişleri başladı · seviyeler uzmanlarınızda" : "17 Aralık · ABD açılışı 17:30 (TR)"}</p></div>
+        ${canli && D.hisse ? `<div class="d17-gz" style="border-style:solid;border-color:#22c55e"><small>🔓 HİSSEMİZ AÇIKLANDI</small><div class="d17-q"><span style="width:auto;padding:0 16px;letter-spacing:.08em;color:#fff">${esc(D.hisse)}</span></div><p><b>${esc(D.hisseAlt || "")}</b> · Yön ve giriş-çıkışlar VIP'lere iletildi.</p></div>` : `<div class="d17-gz"><small>🔒 HİSSE ADI GİZLİ</small><div class="d17-q"><span>?</span><span>?</span><span>?</span><span>?</span></div><p>İpucu: <b>${esc(D.ipucu || "")}</b> Gerisi 17 Aralık'ta.</p></div>`}
       </div>
       <div class="d17-win"><div class="d17-wh"><b>💰 VIP masasında son işlemler ne kazandırdı?</b><span>Gerçek sonuçlar · VIP İşlemler ekranında</span></div>
         <div class="d17-wg">${kz.map(([c,a,b,p]) => `<div class="${c}"><small>${a}</small><b>${b}</b><p>${p}</p></div>`).join("")}</div></div>
@@ -2664,7 +2664,7 @@ function renderD17(){
         <div class="d17-btns">${d17Btn("d17-go","💰 Hesabıma yatırım yap →")}<button class="d17-go2" onclick="show('islem')">📊 VIP işlemleri gör</button></div></div>
       <p class="d17-ft">VIP işlem duyurusudur; yatırım tavsiyesi değildir. Geçmiş sonuçlar gelecekteki sonuçların garantisi değildir. Kaldıraçlı işlemler yüksek risk içerir; seviye ve pozisyon büyüklüğü kişisel uzmanla belirlenir.</p>
     </div></div>`;
-    const p = `<span>🇺🇸 <b>YILIN SON VE EN BÜYÜK TAHTASI</b></span><span>📅 17 Aralık · ABD</span><span>🔒 Hisse adı gizli</span><span>💰 <b>Hesabını bugün hazırla</b></span><span>✅ Altın 20 lot <b>+240.000 $</b></span><span>📈 Premium Copy son hafta <b>+72.504 $</b></span><span>🚀 INTEL <b>+%14,8</b></span>`;
+    const p = canli && D.hisse ? `<span>🔴 <b>VIP GİRİŞLERİ BAŞLADI</b></span><span>🇺🇸 Hissemiz <b>${esc(D.hisse)}</b></span><span>📩 Yön ve giriş-çıkışlar VIP'lere uzmanları üzerinden iletildi</span><span>💬 <b>Erişimin yoksa hemen uzmanına yaz</b></span><span>✅ Altın satış 20 lot <b>+152.000 $</b></span><span>✅ Altın 20 lot <b>+240.000 $</b></span>` : `<span>🇺🇸 <b>YILIN SON VE EN BÜYÜK TAHTASI</b></span><span>📅 17 Aralık · ABD</span><span>🔒 Hisse adı gizli</span><span>💰 <b>Hesabını bugün hazırla</b></span><span>✅ Altın 20 lot <b>+240.000 $</b></span><span>📈 Premium Copy son hafta <b>+72.504 $</b></span><span>🚀 INTEL <b>+%14,8</b></span>`;
     strip = `<div class="u3s" onclick="d17Git()"><div class="u3s-b" style="background:#ef4444"><i></i>17 ARALIK</div><div class="u3s-t"><div>${p}${p}</div></div></div>`;
   }
   [["#d17Home",html],["#d17Islem",html],["#d17Strip",strip]].forEach(([id,h]) => { const el = $(id); if (el && el.dataset.h !== h){ el.innerHTML = h; el.dataset.h = h; } });
@@ -2672,19 +2672,19 @@ function renderD17(){
 setInterval(() => { if (!window.CONFIG || !d17On()) return; const k = d17Kalan();
   document.querySelectorAll("[data-d17]").forEach(b => b.textContent = String(k[+b.dataset.d17]).padStart(2,"0")); }, 1000);
 function d17Acilis(){
-  if (!d17On()) return false; try{ if (sessionStorage.getItem("joy_d17")) return false; }catch(_){}
+  if (!d17On()) return false; const D7 = CONFIG.d17 || {}, cn = Date.now() >= Date.parse(D7.hedef) && D7.hisse; try{ if (sessionStorage.getItem("joy_d17b")) return false; }catch(_){}
   let m = $("#d17m"); if (!m){ m = document.createElement("div"); m.id = "d17m"; m.className = "u3m d17m"; document.body.appendChild(m); }
   m.innerHTML = `<div class="u3m-box" style="background:linear-gradient(120deg,#ef4444,#fcd34d,#ef4444);background-size:300% 100%"><button class="u3m-x" onclick="d17Kapat()">×</button><div class="u3m-in" style="text-align:center">
     <span class="d17-tag"><i></i>17 ARALIK · ABD</span>
-    <h3 style="font-size:32px;line-height:1.1;margin-top:14px">Yılın son ve<br><span style="color:#fcd34d">en büyük tahtası</span></h3>
-    <p style="color:#cbd5e1;font-size:15px;margin-top:6px">Son altın işlemimiz 20 lotta <b style="color:#4ade80">+240.000 $</b> kazandırdı. Sıradaki büyük işlem 17 Aralık'ta ABD'de.</p>
-    <div style="margin-top:14px">${d17Cd()}</div>
+    <h3 style="font-size:32px;line-height:1.1;margin-top:14px">${cn ? `VIP girişleri başladı!<br><span style="color:#fcd34d">Hissemiz ${esc(D7.hisse)}</span>` : `Yılın son ve<br><span style="color:#fcd34d">en büyük tahtası</span>`}</h3>
+    <p style="color:#cbd5e1;font-size:15px;margin-top:6px">${cn ? `Yılın son ve en büyük tahtasında erişimi olan yatırımcılarımıza <b style="color:#fff">yön ve giriş-çıkış seviyeleri uzmanları üzerinden iletildi.</b> Seviyelerini almadıysan hemen uzmanına yaz.` : `Son altın işlemimiz 20 lotta <b style="color:#4ade80">+240.000 $</b> kazandırdı. Sıradaki büyük işlem 17 Aralık'ta ABD'de.`}</p>
+    ${cn ? "" : `<div style="margin-top:14px">${d17Cd()}</div>`}
     ${d17Btn("d17-go","💰 Yatırımımı yap, yerimi ayırt")}
     <button class="cppm-skip" onclick="d17Kapat();d17Git()">Detayları gör</button></div></div>`;
   m.classList.add("on"); m.onclick = e => { if (e.target === m) d17Kapat(); };
   return true;
 }
-function d17Kapat(){ const m = $("#d17m"); if (m) m.classList.remove("on"); try{ sessionStorage.setItem("joy_d17", "1"); }catch(_){} }
+function d17Kapat(){ const m = $("#d17m"); if (m) m.classList.remove("on"); try{ sessionStorage.setItem("joy_d17b", "1"); }catch(_){} }
 /* ===== HABER & TAKVİM (yenilendi) ===== */
 const HKN = [["Tümü",{feedMode:"all_symbols"}],["Altın",{feedMode:"symbol",symbol:"OANDA:XAUUSD"}],["Forex",{feedMode:"market",market:"forex"}],["ABD Hisse",{feedMode:"market",market:"stock"}],["Endeks",{feedMode:"market",market:"index"}]];
 const HKC = [["Önemli","0,1"],["Sadece yüksek","1"],["Tümü","-1,0,1"]];
