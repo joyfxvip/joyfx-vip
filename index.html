@@ -947,6 +947,16 @@ body:not(.locked) #bvFab{display:inline-flex}
 .cnh .x b{font-size:20px;font-variant-numeric:tabular-nums}
 .cnh .go{font-size:13px;font-weight:700;color:var(--gold2)}
 @media(max-width:900px){.cn-kpi{grid-template-columns:1fr 1fr}.cn-k.big{grid-column:1/-1}.cn-grid{grid-template-columns:1fr}}
+.cn-wt{text-align:center;border-radius:16px;padding:30px 22px;border:1px solid rgba(255,90,90,.45);background:radial-gradient(circle at 50% 0%,rgba(255,77,77,.16),transparent 60%),radial-gradient(circle at 50% 100%,rgba(43,179,214,.14),transparent 55%),var(--card)}
+.cn-wt h3{font-size:clamp(22px,3.4vw,32px);margin:14px 0 8px}.cn-wt h3 em{font-style:normal;color:#ff6b6b}
+.cn-wt p{color:var(--mut);max-width:620px;margin:0 auto 16px;font-size:14.5px}.cn-wt p b{color:var(--txt)}
+.cn-cd{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.cn-cd div{min-width:92px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 8px}
+.cn-cd b{display:block;font-size:clamp(30px,5vw,44px);font-variant-numeric:tabular-nums}.cn-cd span{font-size:10.5px;letter-spacing:.16em;color:var(--mut)}
+.cn-wt-s{font-size:13px;color:var(--mut);margin-bottom:16px}
+.cn-last{display:inline-flex;flex-direction:column;gap:2px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);margin-bottom:16px}
+.cn-last small{font-size:10.5px;letter-spacing:.14em;color:var(--mut)}.cn-last b{font-size:26px}.cn-last span{font-size:12px;color:var(--mut)}
+.cn-wt .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
    kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
@@ -1822,7 +1832,7 @@ const CONFIG = {
     alt: "Geçmiş performans gelecekteki sonuçların garantisi değildir. Rakamlar Premium Copy ana hesabının 07–11 Aralık 2026 MT5 işlem geçmişinden alınmıştır; hesapta robot işlemleri ve VIP uzman işlemleri birlikte bulunur. Takipçi hesaplarda işlemler hesap büyüklüğüne orantılı açılır; sonuçlar spread, komisyon ve hesap büyüklüğüne göre farklılık gösterebilir. Kaldıraçlı işlemler yüksek risk içerir."
   },
   // CANLI COPY TRADE EKRANI — PC'deki "COPY CANLI YAYIN" programının gönderdiği veriyi gösterir (kapatmak için aktif: false)
-  canli: { aktif: true, repo: "joyfxvip/copy-canli", dosya: "canli.json", yenileSn: 65 },
+  canli: { aktif: true, repo: "joyfxvip/copy-canli", dosya: "canli.json", yenileSn: 65, basNY: "08:30", sureSaat: 3 },   // yayın: ABD açılışından 1 saat önce başlar, 3 saat sürer (hafta içi)
   // 17 ARALIK ABD VIP İŞLEM DUYURUSU — ana sayfa + şerit + girişte açılan ekran (kapatmak için aktif: false)
   d17: { aktif: true, hedef: "2026-12-17T14:30:00Z", bitis: "2026-12-23T21:00:00Z", uzatma: "23 ARALIK", ipucu: "ABD'nin dev bir şirketi.", hisse: "COLGATE", hisseAlt: "Colgate-Palmolive · NYSE: CL" },
   lansman: {
@@ -2746,7 +2756,25 @@ function d17Acilis(){
 }
 function d17Kapat(){ const m = $("#d17m"); if (m) m.classList.remove("on"); try{ sessionStorage.setItem("joy_d17c", "1"); }catch(_){} }
 /* ===== CANLI COPY TRADE (CONFIG.canli) ===== */
-let CN = null, CNprev = {}, CNshown = {}, CNtimer = null, CNraw = false;
+let CN = null, CNprev = {}, CNshown = {}, CNtimer = null, CNraw = false, CNpen = null;
+/* Yayın penceresi: ABD borsa açılışından (09:30 New York) 1 saat önce başlar, CONFIG.canli.sureSaat sürer. Hafta içi. */
+function cnNyOff(d){ const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(d).map(x => [x.type, x.value]));
+  return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - d.getTime()) / 60000; }
+function cnPencere(){
+  const C = CONFIG.canli, now = new Date(), basDk = (C.basNY || "08:30").split(":").reduce((h, m) => +h * 60 + +m), sure = (C.sureSaat || 3) * 60;
+  for (let g = -1; g < 9; g++){
+    const ny = new Date(now.getTime() + cnNyOff(now) * 60000); ny.setUTCDate(ny.getUTCDate() + g);
+    const wd = ny.getUTCDay(); if (wd === 0 || wd === 6) continue;
+    let t = Date.UTC(ny.getUTCFullYear(), ny.getUTCMonth(), ny.getUTCDate(), 0, basDk);
+    t -= cnNyOff(new Date(t)) * 60000; const bit = t + sure * 60000;
+    if (now.getTime() < bit) return {acik: now.getTime() >= t, bas: new Date(t), bit: new Date(bit)};
+  }
+  return {acik:false, bas:new Date(now.getTime() + 864e5), bit:new Date(now.getTime() + 864e5)};
+}
+const cnSaat = d => d.toLocaleTimeString("tr-TR", {timeZone:"Europe/Istanbul", hour:"2-digit", minute:"2-digit"});
+function cnKalan(d){ const s = Math.max(0, Math.floor((d - Date.now()) / 1000)); return [Math.floor(s/3600), Math.floor(s%3600/60), s%60].map(n => String(n).padStart(2,"0")); }
+function cnGunAd(d){ const a = d.toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul"}), b = new Date().toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul"}), c = new Date(Date.now()+864e5).toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul"});
+  return a === b ? "Bugün" : a === c ? "Yarın" : d.toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul", weekday:"long"}); }
 const cnUsd = (v, s) => (s && v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("tr-TR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " $";
 const cnCls = v => v > 0 ? "cn-up" : v < 0 ? "cn-dn" : "";
 function cnUrl(){ const C = CONFIG.canli; return CNraw ? `https://raw.githubusercontent.com/${C.repo}/main/${C.dosya}?t=${Math.floor(Date.now()/60000)}`
@@ -2760,12 +2788,17 @@ async function cnLoad(){
     CN = await r.json(); cnRender();
   } catch(e){ if (!CN) cnRender(); }
 }
-function cnStart(){ const C = CONFIG.canli; if (!C || !C.aktif || CNtimer) return; cnLoad();
-  CNtimer = setInterval(() => { if (!document.hidden) cnLoad(); }, (C.yenileSn || 65) * 1000);
-  setInterval(cnAge, 1000); }
+function cnStart(){ const C = CONFIG.canli; if (!C || !C.aktif || CNtimer) return; CNpen = cnPencere(); cnLoad();
+  CNtimer = setInterval(() => { if (!document.hidden && cnPencere().acik) cnLoad(); }, (C.yenileSn || 65) * 1000);
+  setInterval(cnTick, 1000); }
+function cnTick(){ const p = cnPencere(); if (!CNpen || p.acik !== CNpen.acik){ CNpen = p; if (p.acik) cnLoad(); cnRender(); return; } CNpen = p;
+  const k = cnKalan(p.acik ? p.bit : p.bas); document.querySelectorAll("[data-cncd]").forEach(e => e.textContent = k[+e.dataset.cncd]); cnAge(); }
 function cnTaze(){ return CN && (Date.now()/1000 - CN.t) < 240; }
 function cnAge(){
-  const u = $("#cnUpd"), l = $("#cnLive"); if (!u || !CN) return;
+  const u = $("#cnUpd"), l = $("#cnLive"); if (!u) return;
+  const p = CNpen || cnPencere();
+  if (!p.acik){ u.textContent = `Canlı yayın her iş günü ${cnSaat(p.bas)}–${cnSaat(p.bit)} (TR) · ABD seansından 1 saat önce başlar`; l.className = "cn-live off"; l.innerHTML = "<i></i>YAYIN SAATİ BEKLENİYOR"; return; }
+  if (!CN) return;
   const s = Math.max(0, Math.round(Date.now()/1000 - CN.t)), taze = s < 240;
   u.textContent = taze ? `Son güncelleme ${s < 60 ? s + " sn" : Math.round(s/60) + " dk"} önce · gerçek MT5 hesabı` : `Yayın duraklatıldı · son veri ${new Date(CN.t*1000).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}`;
   l.className = "cn-live" + (taze ? "" : " off"); l.innerHTML = `<i></i>${taze ? "CANLI" : "BEKLEMEDE"}`;
@@ -2786,9 +2819,21 @@ function cnSpark(seri){
     <polygon points="${X(xs[0])},${Y(0)} ${pts} ${X(xs.at(-1))},${Y(0)}" fill="url(#cnG)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
     <circle cx="${X(xs.at(-1))}" cy="${Y(last)}" r="4" fill="${col}"/></svg>`;
 }
+function cnBekle(p){
+  const k = cnKalan(p.bas), g = CN && CN.bugun, top = g ? (g.net || 0) + (g.yuzer || 0) : null;
+  return `<div class="cn-wt"><span class="cn-live"><i></i>CANLI COPY TRADE YAYINI</span>
+   <h3>${cnGunAd(p.bas)} <em>${cnSaat(p.bas)}</em>'da canlı yayındayız</h3>
+   <p>Robotlarımızın gerçek MT5 hesabındaki işlemlerini <b>ABD seansından 1 saat önce</b> başlayan 3 saatlik canlı yayında anlık izleyin: açılan, kapanan her işlem ve kâr/zarar ekranda.</p>
+   <div class="cn-cd">${["SAAT","DAKİKA","SANİYE"].map((l, i) => `<div><b data-cncd="${i}">${k[i]}</b><span>${l}</span></div>`).join("")}</div>
+   <div class="cn-wt-s">🕓 Yayın saati: ${cnSaat(p.bas)} – ${cnSaat(p.bit)} (TR) · 🇺🇸 ABD açılışı ${cnSaat(new Date(p.bas.getTime() + 36e5))}</div>
+   ${top !== null && CN.kapali && CN.kapali.length ? `<div class="cn-last"><small>SON YAYIN ÖZETİ · ${new Date(CN.t*1000).toLocaleDateString("tr-TR",{day:"2-digit",month:"long"})}</small><b class="${cnCls(top)}">${cnUsd(top, true)}</b><span>${g.n || 0} işlem kapandı${g.n ? ` · ✓ ${g.w} kârla` : ""}</span></div>` : ""}
+   <div class="bt"><a class="btn pri" target="_blank" rel="noopener" href="${waLink("Merhaba, canlı copy trade yayınını izledim. Hesabımı copy trade'e bağlamak istiyorum.")}">🚀 Hesabımı copy trade'e bağla</a><button class="btn" onclick="show('copy')">Copy Trade nedir?</button></div></div>`;
+}
 function cnRender(){
   renderCnHome();
   const b = $("#cnBody"); if (!b) return;
+  const pen = CNpen || cnPencere();
+  if (!pen.acik){ b.innerHTML = cnBekle(pen); cnAge(); return; }
   if (!CN){ b.innerHTML = `<div class="cn-wait"><b>Canlı yayın birazdan başlıyor</b>Robot verileri geldiğinde bu ekran otomatik dolacak.</div>`; return; }
   const g = CN.bugun || {}, top = (g.net || 0) + (g.yuzer || 0), hafta = (CN.hafta || []).reduce((s, d) => s + d.k, 0);
   const isabet = g.n ? Math.round(g.w / g.n * 100) : 0;
@@ -2817,6 +2862,8 @@ function cnRender(){
 }
 function renderCnHome(){
   const e = $("#cnHome"); if (!e) return;
+  const p = CNpen || cnPencere();
+  if (!p.acik){ const k = cnKalan(p.bas); e.innerHTML = `<div class="cnh" onclick="show('canli')"><span class="cn-live off"><i></i>CANLI YAYIN</span><div class="x">Copy trade canlı yayını <b>${cnGunAd(p.bas).toLocaleLowerCase("tr-TR")} ${cnSaat(p.bas)}</b>'da başlıyor · kalan <b><span data-cncd="0">${k[0]}</span>:<span data-cncd="1">${k[1]}</span>:<span data-cncd="2">${k[2]}</span></b></div><span class="go">Detaylar →</span></div>`; return; }
   if (!CN || !cnTaze()){ e.innerHTML = ""; return; }
   const g = CN.bugun || {}, top = (g.net || 0) + (g.yuzer || 0);
   e.innerHTML = `<div class="cnh" onclick="show('canli')"><span class="cn-live"><i></i>CANLI</span><div class="x">Copy trade robotları şu an çalışıyor · bugün <b class="${cnCls(top)}">${cnUsd(top, true)}</b> · ${g.n || 0} işlem kapandı · ${(CN.acik || []).length} açık işlem</div><span class="go">Canlı izle →</span></div>`;
