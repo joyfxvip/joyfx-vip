@@ -896,6 +896,57 @@ body:not(.locked) #bvFab{display:inline-flex}
 .hk-cta .bt{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:900px){.hk-grid{grid-template-columns:1fr}.hk-seans{grid-template-columns:repeat(2,1fr)}.hk-clk{grid-column:1/-1}.hk-box{height:560px}}
 
+/* ===== CANLI COPY TRADE (CONFIG.canli) ===== */
+.cn-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cn-head h2{font-size:28px}
+.cn-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.18em;padding:7px 13px;border-radius:99px;color:#ff6b6b;border:1px solid rgba(255,90,90,.45);background:rgba(255,90,90,.08)}
+.cn-live i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:cnp 1.4s infinite}
+.cn-live.off{color:var(--mut);border-color:var(--line);background:rgba(255,255,255,.03)}.cn-live.off i{background:var(--mut);animation:none}
+@keyframes cnp{0%{box-shadow:0 0 0 0 rgba(255,77,77,.7)}100%{box-shadow:0 0 0 10px rgba(255,77,77,0)}}
+.cn-upd{font-size:12px;color:var(--mut);margin-top:4px}
+.cn-hero{position:relative;overflow:hidden;border-radius:16px;padding:22px;margin-bottom:14px;border:1px solid rgba(43,179,214,.45);background:radial-gradient(circle at 85% 0%,rgba(43,179,214,.22),transparent 55%),radial-gradient(circle at 0% 100%,rgba(63,191,127,.12),transparent 50%),var(--card)}
+.cn-kpi{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px}
+.cn-k{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cn-k small{display:block;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.cn-k b{display:block;font-size:24px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cn-k span{font-size:12px;color:var(--mut)}
+.cn-k.big b{font-size:clamp(30px,4.2vw,44px)}
+.cn-up{color:#4fe39a}.cn-dn{color:#ff7a7a}
+.cn-chart{margin-top:14px;height:150px;position:relative}
+.cn-chart svg{width:100%;height:100%;display:block}
+.cn-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.cn-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cn-card h3{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:10px}
+.cn-card h3 em{font-style:normal;font-size:12px;color:var(--mut);font-weight:500}
+.cn-t{width:100%;border-collapse:collapse;font-size:13px}
+.cn-t th{text-align:left;font-size:10.5px;letter-spacing:.12em;color:var(--mut);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+.cn-t td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.04);font-variant-numeric:tabular-nums}
+.cn-t td.r,.cn-t th.r{text-align:right}
+.cn-t tr.fl td{animation:cnf 1.2s ease}
+@keyframes cnf{0%{background:rgba(43,179,214,.22)}100%{background:transparent}}
+.cn-y{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.06em}
+.cn-y.b{background:rgba(63,191,127,.18);color:#4fe39a}.cn-y.s{background:rgba(224,93,93,.18);color:#ff8a8a}
+.cn-sym{font-weight:700;color:#fff}
+.cn-empty{color:var(--mut);font-size:13px;padding:18px 4px;text-align:center}
+.cn-scroll{max-height:430px;overflow:auto}
+.cn-week{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:6px}
+.cn-week div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.cn-week i{display:block;width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#4fe39a,#1f8a57);min-height:3px}
+.cn-week i.n{background:linear-gradient(180deg,#ff8a8a,#a33a3a)}
+.cn-week b{font-size:11px;color:var(--txt);margin-bottom:3px;font-weight:600}
+.cn-cta{margin-top:14px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:14px;padding:18px 20px;border:1px solid rgba(63,191,127,.45);background:linear-gradient(120deg,rgba(63,191,127,.14),rgba(43,179,214,.10))}
+.cn-cta h4{font-size:17px;margin-bottom:3px}.cn-cta p{color:var(--mut);font-size:13px;max-width:620px}
+.cn-cta .bt{display:flex;gap:8px;flex-wrap:wrap}
+.cn-disc{font-size:11.5px;color:var(--mut);margin-top:12px;opacity:.85}
+.cn-wait{text-align:center;padding:50px 20px;color:var(--mut)}
+.cn-wait b{display:block;font-size:20px;color:var(--txt);margin-bottom:6px}
+.cnh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;cursor:pointer;margin-bottom:16px;border-radius:14px;padding:14px 18px;border:1px solid rgba(255,90,90,.45);background:linear-gradient(110deg,rgba(255,77,77,.12),rgba(43,179,214,.08) 60%),var(--card);transition:.2s}
+.cnh:hover{border-color:#ff6b6b;transform:translateY(-1px)}
+.cnh .cn-live{flex:none}
+.cnh .x{flex:1;min-width:200px;font-size:14px}
+.cnh .x b{font-size:20px;font-variant-numeric:tabular-nums}
+.cnh .go{font-size:13px;font-weight:700;color:var(--gold2)}
+@media(max-width:900px){.cn-kpi{grid-template-columns:1fr 1fr}.cn-k.big{grid-column:1/-1}.cn-grid{grid-template-columns:1fr}}
 /* ===== COPY TRADE SATIŞ BÖLÜMÜ =====
    Renk dili: mavi = güven (zemin), altın = değer & eylem (butonlar, Premium), yeşil = yalnızca "ücretsiz / ✓",
    kırmızı = yalnızca risk. Seviyeler gümüş → mavi → altın → platin (prestij artışı). */
@@ -1148,6 +1199,7 @@ body:not(.locked) #bvFab{display:inline-flex}
     <section id="s-home">
       <div class="mcard" id="memberCard" style="display:none"></div>
       <!-- VIP PROJE LANSMANI (kapatmak için CONFIG.lansman.aktif = false) -->
+      <div id="cnHome"></div>
       <div id="d17Home"></div>
       <div id="pkHome"></div>
       <div id="cppHome"></div>
@@ -1316,6 +1368,12 @@ body:not(.locked) #bvFab{display:inline-flex}
 
     <!-- ============ ROBOT ============ -->
     <!-- ============ COPY TRADE (satış bölümü — CONFIG.copySatis) ============ -->
+    <!-- ============ CANLI COPY TRADE ============ -->
+    <section id="s-canli">
+      <div class="cn-head"><div><h2 class="gold">Canlı Copy Trade</h2><div class="muted">Robotlarımızın gerçek MT5 hesabındaki işlemleri, anlık olarak.</div><div class="cn-upd" id="cnUpd">Bağlanıyor…</div></div><span class="cn-live" id="cnLive"><i></i>CANLI</span></div>
+      <div id="cnBody"><div class="cn-wait"><b>Canlı yayına bağlanılıyor…</b>Robot verileri birkaç saniye içinde gelecek.</div></div>
+    </section>
+
     <section id="s-copy">
       <div class="cpx-hero">
         <div class="cpx-kick">JOY FX VIP · COPY TRADE</div>
@@ -1763,6 +1821,8 @@ const CONFIG = {
     zarar: [ ["XAUUSD", "SELL", -15291.00], ["DAX", "SELL", -13004.92], ["XAUUSD", "SELL", -11877.00] ],
     alt: "Geçmiş performans gelecekteki sonuçların garantisi değildir. Rakamlar Premium Copy ana hesabının 07–11 Aralık 2026 MT5 işlem geçmişinden alınmıştır; hesapta robot işlemleri ve VIP uzman işlemleri birlikte bulunur. Takipçi hesaplarda işlemler hesap büyüklüğüne orantılı açılır; sonuçlar spread, komisyon ve hesap büyüklüğüne göre farklılık gösterebilir. Kaldıraçlı işlemler yüksek risk içerir."
   },
+  // CANLI COPY TRADE EKRANI — PC'deki "COPY CANLI YAYIN" programının gönderdiği veriyi gösterir (kapatmak için aktif: false)
+  canli: { aktif: true, repo: "joyfxvip/copy-canli", dosya: "canli.json", yenileSn: 65 },
   // 17 ARALIK ABD VIP İŞLEM DUYURUSU — ana sayfa + şerit + girişte açılan ekran (kapatmak için aktif: false)
   d17: { aktif: true, hedef: "2026-12-17T14:30:00Z", bitis: "2026-12-23T21:00:00Z", uzatma: "23 ARALIK", ipucu: "ABD'nin dev bir şirketi.", hisse: "COLGATE", hisseAlt: "Colgate-Palmolive · NYSE: CL" },
   lansman: {
@@ -1936,7 +1996,7 @@ const CONFIG = {
 
 /* ===================== Bundan sonrası kod — dokunmayın ===================== */
 const SECTIONS = [
-  ["home","🏛","Ana Sayfa"],["islem","🎯","VIP İşlemler"],["analiz","🧠","Uzman Analizleri"],["chart","📈","Grafik Modları"],["news","🌍","Haber & Takvim"],
+  ["home","🏛","Ana Sayfa"],["islem","🎯","VIP İşlemler"],["canli","🔴","Canlı Copy"],["analiz","🧠","Uzman Analizleri"],["chart","📈","Grafik Modları"],["news","🌍","Haber & Takvim"],
   ["algo","⚙️","Algoritmalarımız"],["prod","💎","Ürünler & Stratejiler"],["copy","🚀","Copy Trade"],["robot","🤖","VIP Robot"],
   ["pkg","👑","VIP Paketler"],["tools","🧮","Araçlar"],["cekim","💸","Çekim Talebi"]
 ];
@@ -2685,6 +2745,84 @@ function d17Acilis(){
   return true;
 }
 function d17Kapat(){ const m = $("#d17m"); if (m) m.classList.remove("on"); try{ sessionStorage.setItem("joy_d17c", "1"); }catch(_){} }
+/* ===== CANLI COPY TRADE (CONFIG.canli) ===== */
+let CN = null, CNprev = {}, CNshown = {}, CNtimer = null, CNraw = false;
+const cnUsd = (v, s) => (s && v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("tr-TR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " $";
+const cnCls = v => v > 0 ? "cn-up" : v < 0 ? "cn-dn" : "";
+function cnUrl(){ const C = CONFIG.canli; return CNraw ? `https://raw.githubusercontent.com/${C.repo}/main/${C.dosya}?t=${Math.floor(Date.now()/60000)}`
+  : `https://api.github.com/repos/${C.repo}/contents/${C.dosya}`; }
+async function cnLoad(){
+  const C = CONFIG.canli; if (!C || !C.aktif) return;
+  try {
+    const r = await fetch(cnUrl(), CNraw ? {cache:"no-cache"} : {cache:"no-cache", headers:{Accept:"application/vnd.github.raw+json"}});
+    if (r.status === 403 || r.status === 429){ CNraw = true; return; }
+    if (!r.ok) throw new Error(r.status);
+    CN = await r.json(); cnRender();
+  } catch(e){ if (!CN) cnRender(); }
+}
+function cnStart(){ const C = CONFIG.canli; if (!C || !C.aktif || CNtimer) return; cnLoad();
+  CNtimer = setInterval(() => { if (!document.hidden) cnLoad(); }, (C.yenileSn || 65) * 1000);
+  setInterval(cnAge, 1000); }
+function cnTaze(){ return CN && (Date.now()/1000 - CN.t) < 240; }
+function cnAge(){
+  const u = $("#cnUpd"), l = $("#cnLive"); if (!u || !CN) return;
+  const s = Math.max(0, Math.round(Date.now()/1000 - CN.t)), taze = s < 240;
+  u.textContent = taze ? `Son güncelleme ${s < 60 ? s + " sn" : Math.round(s/60) + " dk"} önce · gerçek MT5 hesabı` : `Yayın duraklatıldı · son veri ${new Date(CN.t*1000).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}`;
+  l.className = "cn-live" + (taze ? "" : " off"); l.innerHTML = `<i></i>${taze ? "CANLI" : "BEKLEMEDE"}`;
+}
+function cnCount(el, to){
+  if (!el) return; const from = CNshown[el.id] ?? 0; CNshown[el.id] = to; const t0 = performance.now(), d = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / d), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); el.textContent = cnUsd(v, true); el.className = cnCls(to); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function cnSpark(seri){
+  if (!seri || seri.length < 2) return `<div class="cn-empty">Gün içi kâr eğrisi ilk işlemlerle birlikte çizilecek.</div>`;
+  const W = 760, H = 150, p = 6, xs = seri.map(a => a[0]), ys = seri.map(a => a[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(0, ...ys) || 1;
+  const X = x => p + (x - x0) / Math.max(1, x1 - x0) * (W - 2*p), Y = y => H - p - (y - y0) / Math.max(1e-9, y1 - y0) * (H - 2*p);
+  const pts = seri.map(a => `${X(a[0]).toFixed(1)},${Y(a[1]).toFixed(1)}`).join(" "), last = ys.at(-1), col = last >= 0 ? "#4fe39a" : "#ff7a7a";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Bugünkü kâr eğrisi"><defs><linearGradient id="cnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 4"/>
+    <polygon points="${X(xs[0])},${Y(0)} ${pts} ${X(xs.at(-1))},${Y(0)}" fill="url(#cnG)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <circle cx="${X(xs.at(-1))}" cy="${Y(last)}" r="4" fill="${col}"/></svg>`;
+}
+function cnRender(){
+  renderCnHome();
+  const b = $("#cnBody"); if (!b) return;
+  if (!CN){ b.innerHTML = `<div class="cn-wait"><b>Canlı yayın birazdan başlıyor</b>Robot verileri geldiğinde bu ekran otomatik dolacak.</div>`; return; }
+  const g = CN.bugun || {}, top = (g.net || 0) + (g.yuzer || 0), hafta = (CN.hafta || []).reduce((s, d) => s + d.k, 0);
+  const isabet = g.n ? Math.round(g.w / g.n * 100) : 0;
+  const acik = CN.acik || [], kap = CN.kapali || [], hk = CN.hafta || [], hm = Math.max(1, ...hk.map(d => Math.abs(d.k)));
+  const fl = (id, k) => { const f = CNprev[id] !== undefined && CNprev[id] !== k; CNprev[id] = k; return f ? "fl" : ""; };
+  const yp = y => `<span class="cn-y ${y === "BUY" ? "b" : "s"}">${y === "BUY" ? "▲ BUY" : "▼ SELL"}</span>`;
+  const gunAd = d => new Date(d + "T12:00:00Z").toLocaleDateString("tr-TR", {weekday:"short", day:"2-digit"});
+  const first = !b.querySelector("#cnTop");
+  b.innerHTML = `<div class="cn-hero"><div class="cn-kpi">
+     <div class="cn-k big"><small>Bugünkü toplam sonuç</small><b id="cnTop">${cnUsd(first ? 0 : (CNshown.cnTop ?? top), true)}</b><span>Kapanan ${cnUsd(g.net || 0, true)} · açık işlemler ${cnUsd(g.yuzer || 0, true)}</span></div>
+     <div class="cn-k"><small>Bugün kapanan</small><b>${g.n || 0} işlem</b><span>${g.n ? `✓ ${g.w} kârla kapandı · %${isabet} isabet` : "Gün yeni başladı"}</span></div>
+     <div class="cn-k"><small>Şu an açık</small><b>${acik.length} işlem</b><span class="${cnCls(g.yuzer || 0)}">${cnUsd(g.yuzer || 0, true)} yüzen</span></div>
+     <div class="cn-k"><small>Son ${hk.length} gün</small><b class="${cnCls(hafta)}">${cnUsd(hafta, true)}</b><span>kapanan işlemler, net</span></div>
+    </div><div class="cn-chart">${cnSpark(CN.seri)}</div></div>
+   <div class="cn-grid">
+    <div class="cn-card"><h3>⚡ Açık işlemler <em>anlık kâr/zarar</em></h3><div class="cn-scroll">${acik.length ? `<table class="cn-t"><tr><th>Sembol</th><th>Yön</th><th class="r">Lot</th><th class="r">Giriş → Anlık</th><th class="r">K/Z</th></tr>
+      ${acik.map((a, i) => `<tr class="${fl("a" + a.s + a.z + a.l, a.k)}"><td class="cn-sym">${esc(a.s)}</td><td>${yp(a.y)}</td><td class="r">${a.l}</td><td class="r">${a.g} → ${a.f}</td><td class="r ${cnCls(a.k)}"><b>${cnUsd(a.k, true)}</b></td></tr>`).join("")}</table>` : `<div class="cn-empty">Şu an açık işlem yok · robot yeni fırsatı bekliyor</div>`}</div></div>
+    <div class="cn-card"><h3>✅ ${kap.length && kap[0].d === CN.gun ? "Bugün kapananlar" : "Son kapananlar"} <em>net, komisyon dahil</em></h3><div class="cn-scroll">${kap.length ? `<table class="cn-t"><tr><th>Saat</th><th>Sembol</th><th>Yön</th><th class="r">Lot</th><th class="r">Sonuç</th></tr>
+      ${kap.map(k => `<tr><td>${k.z}</td><td class="cn-sym">${esc(k.s)}</td><td>${yp(k.y)}</td><td class="r">${k.l}</td><td class="r ${cnCls(k.k)}"><b>${cnUsd(k.k, true)}</b></td></tr>`).join("")}</table>` : `<div class="cn-empty">Bugün henüz kapanan işlem yok</div>`}</div>
+     ${hk.length ? `<h3 style="margin-top:16px">📅 Günlük sonuçlar</h3><div class="cn-week">${hk.map(d => `<div><b class="${cnCls(d.k)}">${Math.round(d.k).toLocaleString("tr-TR")}</b><i class="${d.k < 0 ? "n" : ""}" style="height:${Math.max(3, Math.abs(d.k) / hm * 80)}%"></i>${gunAd(d.d)}</div>`).join("")}</div>` : ""}</div>
+   </div>
+   <div class="cn-cta"><div><h4>Bu robotlar senin hesabında da çalışsın.</h4><p>Ekranda gördüğün işlemler copy trade ile MT5 hesabında otomatik açılır ve kapanır. Uzmanın hesabını bağlasın, robotlar senin için çalışsın.</p></div>
+    <div class="bt"><a class="btn pri" target="_blank" rel="noopener" href="${waLink("Merhaba, canlı copy trade ekranını gördüm. Hesabımı copy trade'e bağlamak istiyorum.")}">🚀 Hesabımı bağla</a><button class="btn" onclick="show('copy')">Copy Trade nedir?</button></div></div>
+   <p class="cn-disc">Veriler Joy FX robotlarının çalıştığı gerçek MT5 hesabından otomatik alınır; kârlı ve zararlı tüm işlemler gösterilir. Geçmiş sonuçlar gelecekteki sonuçların garantisi değildir. Kaldıraçlı işlemler yüksek risk içerir.</p>`;
+  cnCount($("#cnTop"), top); cnAge();
+}
+function renderCnHome(){
+  const e = $("#cnHome"); if (!e) return;
+  if (!CN || !cnTaze()){ e.innerHTML = ""; return; }
+  const g = CN.bugun || {}, top = (g.net || 0) + (g.yuzer || 0);
+  e.innerHTML = `<div class="cnh" onclick="show('canli')"><span class="cn-live"><i></i>CANLI</span><div class="x">Copy trade robotları şu an çalışıyor · bugün <b class="${cnCls(top)}">${cnUsd(top, true)}</b> · ${g.n || 0} işlem kapandı · ${(CN.acik || []).length} açık işlem</div><span class="go">Canlı izle →</span></div>`;
+}
+setTimeout(() => { try { cnStart(); } catch(e){} }, 1200);
+
 /* ===== HABER & TAKVİM (yenilendi) ===== */
 const HKN = [["Tümü",{feedMode:"all_symbols"}],["Altın",{feedMode:"symbol",symbol:"OANDA:XAUUSD"}],["Forex",{feedMode:"market",market:"forex"}],["ABD Hisse",{feedMode:"market",market:"stock"}],["Endeks",{feedMode:"market",market:"index"}]];
 const HKC = [["Önemli","0,1"],["Sadece yüksek","1"],["Tümü","-1,0,1"]];
